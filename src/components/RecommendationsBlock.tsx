@@ -41,7 +41,7 @@ export function RecommendationsBlock({ reducedMotion }: RecommendationsBlockProp
   }, [activeLetter]);
 
   return (
-    <div>
+    <div id="recommendations" className="scroll-mt-28">
       <div className="mb-6 flex flex-wrap items-baseline justify-between gap-3">
         <div>
           <p className="font-hand text-2xl font-bold text-[#C94F7C] dark:text-[#F08AA8]">
@@ -56,9 +56,11 @@ export function RecommendationsBlock({ reducedMotion }: RecommendationsBlockProp
         </span>
       </div>
 
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
         {RECOMMENDATIONS.map((item, idx) => {
-          const pdfUrl = withBase(item.pdfPath);
+          const docPath = item.pdfPath || item.imagePath || '';
+          const docUrl = withBase(docPath);
+          const isImageDoc = Boolean(item.imagePath && !item.pdfPath);
           return (
             <motion.article
               key={item.id}
@@ -134,12 +136,12 @@ export function RecommendationsBlock({ reducedMotion }: RecommendationsBlockProp
                 </button>
 
                 <a
-                  href={pdfUrl}
+                  href={docUrl}
                   download={item.downloadName}
                   className="inline-flex min-h-[40px] items-center gap-2 rounded-full border border-[#252525]/15 bg-white px-4 py-2 text-xs font-semibold text-[#252525] transition-colors hover:bg-[#F5EBDD] whitespace-nowrap dark:border-[#F5EBDD]/15 dark:bg-[#1E1A1C] dark:text-[#F5EBDD] dark:hover:bg-[#362D32]"
                 >
                   <Download className="h-3.5 w-3.5 text-[#C94F7C] dark:text-[#F08AA8]" />
-                  <span>Télécharger (PDF)</span>
+                  <span>{isImageDoc ? 'Télécharger (PNG)' : 'Télécharger (PDF)'}</span>
                 </a>
               </div>
             </motion.article>
@@ -147,7 +149,7 @@ export function RecommendationsBlock({ reducedMotion }: RecommendationsBlockProp
         })}
       </div>
 
-      {/* Fullscreen Recommendation PDF Reader Modal */}
+      {/* Fullscreen Recommendation Reader Modal */}
       {activeLetter && (
         <div
           role="dialog"
@@ -170,7 +172,7 @@ export function RecommendationsBlock({ reducedMotion }: RecommendationsBlockProp
 
               <div className="flex items-center gap-2">
                 <a
-                  href={withBase(activeLetter.pdfPath)}
+                  href={withBase(activeLetter.pdfPath || activeLetter.imagePath || '')}
                   download={activeLetter.downloadName}
                   className="inline-flex items-center gap-1.5 rounded-full bg-[#252525] px-4 py-2 text-xs font-semibold text-white whitespace-nowrap dark:bg-[#F5EBDD] dark:text-[#252525]"
                 >
@@ -179,7 +181,7 @@ export function RecommendationsBlock({ reducedMotion }: RecommendationsBlockProp
                 </a>
                 <button
                   type="button"
-                  aria-label="Fermer l’aperçu de la lettre"
+                  aria-label="Fermer l’aperçu de la recommandation"
                   onClick={() => setActiveLetter(null)}
                   className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-white text-[#252525] shadow-xs cursor-pointer dark:bg-[#1E1A1C] dark:text-[#F5EBDD]"
                 >
@@ -189,7 +191,15 @@ export function RecommendationsBlock({ reducedMotion }: RecommendationsBlockProp
             </div>
 
             <div className="flex-1 overflow-auto bg-[#F5EBDD]/35 p-4 dark:bg-[#181416] sm:p-6">
-              {!pdfError ? (
+              {activeLetter.imagePath && !activeLetter.pdfPath ? (
+                <div className="flex min-h-full items-center justify-center">
+                  <img
+                    src={withBase(activeLetter.imagePath)}
+                    alt={`${activeLetter.documentTitle} de ${activeLetter.author}`}
+                    className="max-h-full w-auto max-w-full rounded-2xl border border-[#252525]/10 bg-white p-2 shadow-lg"
+                  />
+                </div>
+              ) : !pdfError && activeLetter.pdfPath ? (
                 <div className="flex justify-center">
                   <Document
                     file={withBase(activeLetter.pdfPath)}
@@ -214,7 +224,7 @@ export function RecommendationsBlock({ reducedMotion }: RecommendationsBlockProp
                 </div>
               ) : (
                 <iframe
-                  src={`${withBase(activeLetter.pdfPath)}#view=FitH`}
+                  src={`${withBase(activeLetter.pdfPath || '')}#view=FitH`}
                   title={`${activeLetter.documentTitle} — ${activeLetter.author}`}
                   sandbox="allow-same-origin allow-scripts"
                   className="h-full w-full rounded-xl border-0 bg-white"

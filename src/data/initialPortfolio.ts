@@ -609,7 +609,8 @@ export interface RecommendationLetter {
   documentTitle: string;
   highlight: string;
   quote: string;
-  pdfPath: string;
+  pdfPath?: string;
+  imagePath?: string;
   downloadName: string;
   tapeColor: string;
   surface: string;
@@ -620,6 +621,25 @@ export interface RecommendationLetter {
 }
 
 export const RECOMMENDATIONS: RecommendationLetter[] = [
+  {
+    id: 'reco-nobs',
+    author: 'Marie-Laure Nobs',
+    role: 'À la croisée des chemins entre l’institutionnel et l’humanitaire',
+    organization: 'Recommandation LinkedIn',
+    date: '22 novembre 2026',
+    documentTitle: 'Recommandation LinkedIn',
+    highlight: 'Vivacité d’esprit, finesse d’analyse, créativité & coordination de projets',
+    quote:
+      '« J’apprécie également sa curiosité intellectuelle, son ouverture d’esprit et sa motivation à relever de nouveaux défis. Ce sont des qualités particulièrement précieuses dans des domaines qui exigent à la fois une vision analytique, une compréhension des enjeux, de la créativité et une capacité à coordonner des projets et des interlocuteurs variés. Je la recommande donc avec plaisir et confiance. »',
+    imagePath: '/assets/aistudio/Capture_d_e_cran_2026-11-23_a__09.19.32_ff520580.png',
+    downloadName: 'Recommandation_LinkedIn_Marie-Laure_Nobs.png',
+    tapeColor: '#F1D16F',
+    surface: 'rgba(241, 209, 111, 0.24)',
+    darkSurface: 'rgba(241, 209, 111, 0.14)',
+    accentColor: '#8D690B',
+    darkAccentColor: '#F5D87A',
+    rotate: -0.9,
+  },
   {
     id: 'reco-poujade',
     author: 'Mme Hélène Poujade',
@@ -637,7 +657,7 @@ export const RECOMMENDATIONS: RecommendationLetter[] = [
     darkSurface: 'rgba(205, 184, 240, 0.14)',
     accentColor: '#6F4FA6',
     darkAccentColor: '#D2BFF7',
-    rotate: -1.1,
+    rotate: 0.7,
   },
   {
     id: 'reco-le-quere',
@@ -656,7 +676,7 @@ export const RECOMMENDATIONS: RecommendationLetter[] = [
     darkSurface: 'rgba(231, 164, 155, 0.14)',
     accentColor: '#C94F7C',
     darkAccentColor: '#F08AA8',
-    rotate: 1.1,
+    rotate: -0.6,
   },
 ];
 

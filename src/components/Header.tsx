@@ -11,6 +11,7 @@ interface NavLinkItem {
 
 const NAV_LINKS: NavLinkItem[] = [
   { id: 'about', label: 'À propos', theme: 'coral' },
+  { id: 'recommendations', label: 'Recommandations', theme: 'coral' },
   { id: 'projects', label: 'Projets', theme: 'yellow' },
   { id: 'personality', label: 'Profil', theme: 'sage' },
   { id: 'contact', label: 'Contact', theme: 'pink' },
@@ -91,8 +92,8 @@ export function Header({
           PIGEON-SCHNEIDER
         </motion.button>
 
-        {/* Zone 2: 5 single-line nav links with elastic sliding underline */}
-        <nav aria-label="Navigation principale" className="hidden md:flex items-center gap-4 lg:gap-6">
+        {/* Zone 2: Single-line nav links with elastic sliding underline */}
+        <nav aria-label="Navigation principale" className="hidden md:flex items-center gap-3.5 lg:gap-5">
           {NAV_LINKS.map((item) => {
             const isActive = activeSection === item.id;
             return (
@@ -100,7 +101,7 @@ export function Header({
                 key={item.id}
                 type="button"
                 onClick={() => handleLinkClick(item.id, item.theme)}
-                className="group relative py-1.5 text-sm font-medium text-[#252525]/85 transition-colors hover:text-[#252525] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C94F7C] rounded cursor-pointer dark:text-[#F5EBDD]/80 dark:hover:text-[#F5EBDD]"
+                className="group relative py-1.5 text-[13px] lg:text-sm font-medium text-[#252525]/85 transition-colors hover:text-[#252525] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C94F7C] rounded cursor-pointer dark:text-[#F5EBDD]/80 dark:hover:text-[#F5EBDD]"
               >
                 {item.label}
                 {isActive && (
@@ -127,7 +128,7 @@ export function Header({
             whileTap={{ scale: 0.96 }}
             transition={{ type: 'spring', stiffness: 380, damping: 22 }}
             onClick={() => handleLinkClick('contact', 'pink')}
-            className="hidden sm:inline-flex items-center justify-center rounded-full bg-[#252525] px-5 py-2 text-xs font-medium text-white hover:bg-[#383838] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C94F7C] cursor-pointer dark:bg-[#F5EBDD] dark:text-[#252525] dark:hover:bg-[#FFFDF9]"
+            className="hidden sm:inline-flex md:hidden lg:inline-flex items-center justify-center rounded-full bg-[#252525] px-4 lg:px-5 py-2 text-xs font-medium text-white hover:bg-[#383838] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C94F7C] cursor-pointer dark:bg-[#F5EBDD] dark:text-[#252525] dark:hover:bg-[#FFFDF9]"
           >
             Alternance 2026–2028
           </motion.button>
