@@ -2,6 +2,7 @@ import { useState } from 'react';
 import {
   ArrowDownRight,
   ArrowUpRight,
+  BookOpen,
   Compass,
   Download,
   ExternalLink,
@@ -13,7 +14,12 @@ import {
   Users,
 } from 'lucide-react';
 import { motion } from 'motion/react';
-import { APPRENTICESHIP_DETAILS, PROFILE_CARDS, REPERES_ITEMS } from '../data/initialPortfolio';
+import {
+  APPRENTICESHIP_DETAILS,
+  PROFILE_CARDS,
+  PUBLISHED_BOOK,
+  REPERES_ITEMS,
+} from '../data/initialPortfolio';
 import { MediaAsset, ProjectItem, SectionTheme } from '../types/portfolio';
 import { EditorialImageSlot } from './EditorialImageSlot';
 import { ImageLightbox } from './ImageLightbox';
@@ -367,6 +373,47 @@ export function HeroSection({
               </span>
             </div>
           </motion.button>
+        </motion.div>
+
+        {/* Below Hero 1b: Published Book Spotlight Banner */}
+        <motion.div
+          initial={reducedMotion ? false : { opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.4 }}
+          transition={{ type: 'spring', stiffness: 220, damping: 22, delay: 0.06 }}
+          className="mt-4"
+        >
+          <motion.a
+            href={PUBLISHED_BOOK.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            whileHover={reducedMotion ? undefined : { y: -3, scale: 1.01 }}
+            whileTap={reducedMotion ? undefined : { scale: 0.99 }}
+            transition={{ type: 'spring', stiffness: 320, damping: 22 }}
+            data-cursor="Lire"
+            className="group mx-auto flex w-full max-w-4xl flex-col items-start justify-between gap-3 rounded-3xl border border-[#C94F7C]/30 bg-gradient-to-r from-[#FFFDF9]/92 via-[#F9EAE4]/88 to-[#F3EAFC]/88 px-6 py-4 text-left shadow-[0_18px_40px_-16px_rgba(201,79,124,0.18)] backdrop-blur-md transition-colors hover:border-[#C94F7C]/55 sm:flex-row sm:items-center sm:rounded-full sm:px-7 sm:py-3.5 dark:border-[#F08AA8]/35 dark:from-[#2F2428]/90 dark:via-[#2C242C]/90 dark:to-[#272233]/90"
+          >
+            <div className="flex items-center gap-3.5">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#C94F7C] text-white transition-transform duration-300 group-hover:rotate-6 group-hover:scale-105 dark:bg-[#F08AA8] dark:text-[#252525]">
+                <BookOpen className="h-4 w-4" />
+              </span>
+              <div>
+                <p className="text-sm font-semibold text-[#252525] dark:text-[#F5EBDD] sm:text-base">
+                  Mon livre est publié : <span className="italic">« {PUBLISHED_BOOK.title} »</span>
+                </p>
+                <p className="text-xs text-[#252525]/75 dark:text-[#F5EBDD]/75 sm:text-sm">
+                  {PUBLISHED_BOOK.ebookStatus} · {PUBLISHED_BOOK.paperbackStatus}
+                </p>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-2.5 self-end sm:self-center shrink-0">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#252525] px-4 py-1.5 text-xs font-semibold text-white transition-colors group-hover:bg-[#C94F7C] whitespace-nowrap dark:bg-[#F5EBDD] dark:text-[#252525] dark:group-hover:bg-[#F08AA8]">
+                <span>{PUBLISHED_BOOK.ctaLabel}</span>
+                <ExternalLink className="h-3.5 w-3.5" />
+              </span>
+            </div>
+          </motion.a>
         </motion.div>
 
         {/* Below Hero 2: Living Profile Summary + 4 Colored Glass Cards */}

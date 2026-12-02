@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { ArrowUpRight, Download, ExternalLink, Images, Maximize2, Sparkles, Star, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { MediaAsset, ProjectCategory, ProjectItem } from '../types/portfolio';
+import { CollapsibleSection } from './CollapsibleSection';
 import { EditorialImageSlot } from './EditorialImageSlot';
 import { ImageLightbox } from './ImageLightbox';
 import { ScrollReveal } from './ScrollReveal';
@@ -55,6 +56,9 @@ export function ProjectsSection({
     return aSpot - bSpot;
   });
 
+  const primaryProjects = filter === 'Tous' ? visibleProjects.slice(0, 3) : visibleProjects;
+  const extraProjects = filter === 'Tous' ? visibleProjects.slice(3) : [];
+
   useEffect(() => {
     if (!selectedProject || lightbox) return;
     const handleEsc = (e: KeyboardEvent) => {
@@ -63,6 +67,210 @@ export function ProjectsSection({
     window.addEventListener('keydown', handleEsc);
     return () => window.removeEventListener('keydown', handleEsc);
   }, [selectedProject, lightbox, onSelectProject]);
+
+  const renderProjectCard = (project: ProjectItem, idx: number) => {
+    const primaryVisual = project.visuals[0];
+    const isSpotlight = SPOTLIGHT_PROJECT_IDS.has(project.id);
+    const visualCount = project.visuals.length;
+    return (
+      <motion.article
+        layout={!reducedMotion}
+        key={project.id}
+        initial={reducedMotion ? false : { opacity: 0, y: 20, scale: 0.96 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        exit={reducedMotion ? undefined : { opacity: 0, scale: 0.92 }}
+        whileHover={
+          reducedMotion
+            ? undefined
+            : {
+                y: -8,
+                rotate: idx % 2 === 0 ? -0.8 : 0.8,
+                scale: 1.015,
+                boxShadow: '0 28px 50px -16px rgba(37, 37, 37, 0.22)',
+              }
+        }
+        transition={{
+          type: 'spring',
+          stiffness: 260,
+          damping: 20,
+          delay: Math.min(idx * 0.04, 0.2),
+        }}
+        onClick={() => onSelectProject(project)}
+        data-cursor="Ouvrir"
+        role="button"
+        tabIndex={0}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            onSelectProject(project);
+          }
+        }}
+        className={`group relative flex flex-col justify-between rounded-[28px] border p-5 shadow-[0_18px_40px_-16px_rgba(37,37,37,0.14)] backdrop-blur-md cursor-pointer transition-colors duration-400 ${
+          isSpotlight
+            ? 'border-[#C94F7C]/55 bg-white/95 ring-2 ring-[#C94F7C]/15 dark:border-[#F08AA8]/55 dark:bg-[#312A24]/95 dark:ring-[#F08AA8]/15'
+            : 'border-white/90 bg-white/85 dark:border-[#F5EBDD]/15 dark:bg-[#2B2722]/90'
+        } dark:shadow-[0_20px_44px_-16px_rgba(0,0,0,0.5)]`}
+      >
+        <div>
+          {isSpotlight && (
+            <div className="mb-3 flex items-center justify-between gap-2">
+              <span className="inline-flex items-center gap-1.5 font-hand text-lg font-bold text-[#C94F7C] dark:text-[#F08AA8]">
+                <Star className="h-3.5 w-3.5 fill-current" />
+                <span>Sélection mise en avant</span>
+              </span>
+              <span className="text-[11px] font-bold uppercase tracking-wider text-[#8D690B] dark:text-[#F5D87A]">
+                {visualCount} visuels associés
+              </span>
+            </div>
+          )}
+
+          <div
+            className={`relative aspect-[4/3] w-full overflow-hidden rounded-[20px] bg-gradient-to-br ${
+              ACCENT_SURFACE[project.accentColor]
+            }`}
+          >
+            {primaryVisual ? (
+              <>
+                <img
+                  src={withBase(primaryVisual.url)}
+                  alt={firstAlt(primaryVisual.alt, project.title)}
+                  referrerPolicy="no-referrer"
+                  loading="lazy"
+                  draggable={false}
+                  className="h-full w-full select-none object-cover transition-transform duration-500 group-hover:scale-108"
+                />
+                <span className="pointer-events-none absolute top-2.5 left-2.5 z-10 inline-flex items-center gap-1.5 rounded-full border border-white/40 bg-[#252525]/82 px-2.5 py-1 text-[11px] font-bold text-white shadow-sm backdrop-blur-xs">
+                  <Images className="h-3.5 w-3.5 text-[#F1D16F]" />
+                  <span>
+                    {visualCount} visuel{visualCount > 1 ? 's' : ''} associé{visualCount > 1 ? 's' : ''}
+                  </span>
+                </span>
+                <button
+                  type="button"
+                  aria-label={`Agrandir les visuels de ${project.title}`}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setLightbox({
+                      assets: project.visuals,
+                      index: 0,
+                      title: project.title,
+                    });
+                  }}
+                  className="absolute top-2.5 right-2.5 z-10 inline-flex items-center gap-1 rounded-full border border-white/40 bg-[#252525]/65 px-2.5 py-1 text-[10px] font-semibold text-white shadow-sm transition-transform hover:scale-105 hover:bg-[#252525] cursor-pointer"
+                >
+                  <Maximize2 className="h-3 w-3" />
+                  <span>Voir en grand</span>
+                </button>
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute right-2.5 bottom-2.5 max-w-[90%] truncate rounded-full border border-white/25 bg-[#252525]/45 px-2.5 py-0.5 text-[10px] font-medium text-white/95 select-none"
+                >
+                  © Cédrine Pigeon-Schneider · Création originale — Tous droits réservés
+                </span>
+              </>
+            ) : (
+              <div className="flex h-full w-full flex-col justify-between p-5">
+                <span className="font-hand text-xl text-[#252525]/70 dark:text-[#F5EBDD]/75">
+                  {project.category}
+                </span>
+                <div className="space-y-1.5">
+                  <p className="text-xs font-semibold text-[#252525]/60 dark:text-[#F5EBDD]/65">
+                    Livrables
+                  </p>
+                  <p className="font-display text-base font-semibold leading-snug text-[#252525] dark:text-[#F5EBDD]">
+                    {project.deliverables.join(' · ')}
+                  </p>
+                </div>
+              </div>
+            )}
+          </div>
+
+          {visualCount > 1 && (
+            <div className="mt-3 flex items-center gap-2">
+              <div className="grid flex-1 grid-cols-3 gap-2">
+                {project.visuals.slice(0, 3).map((vis, visIdx) => (
+                  <button
+                    key={vis.id}
+                    type="button"
+                    aria-label={`Voir le visuel ${visIdx + 1} sur ${visualCount} : ${vis.caption || project.title}`}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setLightbox({
+                        assets: project.visuals,
+                        index: visIdx,
+                        title: project.title,
+                      });
+                    }}
+                    className="group/thumb relative aspect-[4/3] overflow-hidden rounded-xl border border-[#252525]/12 bg-[#F5EBDD]/60 transition-transform duration-200 hover:-translate-y-0.5 hover:border-[#C94F7C] cursor-pointer dark:border-[#F5EBDD]/15 dark:bg-[#24201E]"
+                  >
+                    <img
+                      src={withBase(vis.url)}
+                      alt={vis.alt || vis.caption || project.title}
+                      loading="lazy"
+                      draggable={false}
+                      className="h-full w-full object-cover transition-transform duration-300 group-hover/thumb:scale-105"
+                    />
+                    <span className="pointer-events-none absolute bottom-1 left-1 rounded bg-[#252525]/75 px-1.5 py-0.5 text-[9px] font-bold text-white">
+                      {visIdx + 1}/{visualCount}
+                    </span>
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span className="font-medium text-[#252525]/70 dark:text-[#F5EBDD]/70">
+              {project.category}
+            </span>
+            {visualCount > 0 && (
+              <span className="inline-flex items-center gap-1.5 rounded-lg bg-[#C94F7C]/12 px-2.5 py-1 font-bold text-[#C94F7C] dark:bg-[#F08AA8]/15 dark:text-[#F08AA8]">
+                <Images className="h-3.5 w-3.5" />
+                <span>
+                  {visualCount} visuel{visualCount > 1 ? 's' : ''} associé{visualCount > 1 ? 's' : ''}
+                </span>
+              </span>
+            )}
+          </div>
+
+          <h3 className="font-display mt-2 text-xl font-bold leading-snug text-[#252525] group-hover:text-[#C94F7C] transition-colors dark:text-[#F5EBDD] dark:group-hover:text-[#F08AA8]">
+            {project.title}
+          </h3>
+
+          <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-[#252525]/80 dark:text-[#F5EBDD]/80">
+            {project.challenge}
+          </p>
+
+          {project.externalUrl && (
+            <div className="mt-3.5 space-y-1.5">
+              <a
+                href={project.externalUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={(e) => e.stopPropagation()}
+                className="inline-flex items-center gap-1.5 text-xs font-bold text-[#C94F7C] underline decoration-[#C94F7C]/55 underline-offset-4 transition-colors hover:text-[#252525] dark:text-[#F08AA8] dark:decoration-[#F08AA8]/55 dark:hover:text-[#F5EBDD]"
+              >
+                <ExternalLink className="h-3.5 w-3.5 shrink-0" />
+                <span>{project.externalLabel || 'Visiter le site internet'}</span>
+              </a>
+              {project.externalNote && (
+                <p className="text-[11px] leading-snug italic text-[#252525]/65 dark:text-[#F5EBDD]/65">
+                  {project.externalNote}
+                </p>
+              )}
+            </div>
+          )}
+        </div>
+
+        <div className="mt-5 flex items-center justify-between border-t border-[#252525]/10 pt-3.5 text-xs font-semibold text-[#252525] dark:border-[#F5EBDD]/15 dark:text-[#F5EBDD]">
+          <span>Ouvrir la fiche projet</span>
+          <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#F5EBDD] transition-transform duration-200 group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:bg-[#252525] group-hover:text-white dark:bg-[#3A332C] dark:text-[#F5EBDD] dark:group-hover:bg-[#F5EBDD] dark:group-hover:text-[#252525]">
+            <ArrowUpRight className="h-4 w-4" />
+          </span>
+        </div>
+      </motion.article>
+    );
+  };
 
   return (
     <section id="projects" className="relative py-20 sm:py-28">
@@ -142,213 +350,28 @@ export function ProjectsSection({
             </p>
           </div>
         ) : (
-          <motion.div layout className="mt-10 grid grid-cols-1 gap-7 md:grid-cols-2 lg:grid-cols-3">
-            <AnimatePresence mode="popLayout">
-              {visibleProjects.map((project, idx) => {
-                const primaryVisual = project.visuals[0];
-                const isSpotlight = SPOTLIGHT_PROJECT_IDS.has(project.id);
-                const visualCount = project.visuals.length;
-                return (
-                  <motion.article
-                    layout={!reducedMotion}
-                    key={project.id}
-                    initial={reducedMotion ? false : { opacity: 0, y: 20, scale: 0.96 }}
-                    animate={{ opacity: 1, y: 0, scale: 1 }}
-                    exit={reducedMotion ? undefined : { opacity: 0, scale: 0.92 }}
-                    whileHover={
-                      reducedMotion
-                        ? undefined
-                        : {
-                            y: -8,
-                            rotate: idx % 2 === 0 ? -0.8 : 0.8,
-                            scale: 1.015,
-                            boxShadow: '0 28px 50px -16px rgba(37, 37, 37, 0.22)',
-                          }
-                    }
-                    transition={{
-                      type: 'spring',
-                      stiffness: 260,
-                      damping: 20,
-                      delay: Math.min(idx * 0.04, 0.2),
-                    }}
-                    onClick={() => onSelectProject(project)}
-                    data-cursor="Ouvrir"
-                    role="button"
-                    tabIndex={0}
-                    onKeyDown={(e) => {
-                      if (e.key === 'Enter' || e.key === ' ') {
-                        e.preventDefault();
-                        onSelectProject(project);
-                      }
-                    }}
-                    className={`group relative flex flex-col justify-between rounded-[28px] border p-5 shadow-[0_18px_40px_-16px_rgba(37,37,37,0.14)] backdrop-blur-md cursor-pointer transition-colors duration-400 ${
-                      isSpotlight
-                        ? 'border-[#C94F7C]/55 bg-white/95 ring-2 ring-[#C94F7C]/15 dark:border-[#F08AA8]/55 dark:bg-[#312A24]/95 dark:ring-[#F08AA8]/15'
-                        : 'border-white/90 bg-white/85 dark:border-[#F5EBDD]/15 dark:bg-[#2B2722]/90'
-                    } dark:shadow-[0_20px_44px_-16px_rgba(0,0,0,0.5)]`}
-                  >
-                    <div>
-                      {isSpotlight && (
-                        <div className="mb-3 flex items-center justify-between gap-2">
-                          <span className="inline-flex items-center gap-1.5 font-hand text-lg font-bold text-[#C94F7C] dark:text-[#F08AA8]">
-                            <Star className="h-3.5 w-3.5 fill-current" />
-                            <span>Sélection mise en avant</span>
-                          </span>
-                          <span className="text-[11px] font-bold uppercase tracking-wider text-[#8D690B] dark:text-[#F5D87A]">
-                            {visualCount} visuels associés
-                          </span>
-                        </div>
-                      )}
+          <div className="mt-10 space-y-8">
+            <motion.div layout className="grid grid-cols-1 gap-7 md:grid-cols-2 lg:grid-cols-3">
+              <AnimatePresence mode="popLayout">
+                {primaryProjects.map((project, idx) => renderProjectCard(project, idx))}
+              </AnimatePresence>
+            </motion.div>
 
-                      <div
-                        className={`relative aspect-[4/3] w-full overflow-hidden rounded-[20px] bg-gradient-to-br ${
-                          ACCENT_SURFACE[project.accentColor]
-                        }`}
-                      >
-                        {primaryVisual ? (
-                          <>
-                            <img
-                              src={withBase(primaryVisual.url)}
-                              alt={firstAlt(primaryVisual.alt, project.title)}
-                              referrerPolicy="no-referrer"
-                              loading="lazy"
-                              draggable={false}
-                              className="h-full w-full select-none object-cover transition-transform duration-500 group-hover:scale-108"
-                            />
-                            <span className="pointer-events-none absolute top-2.5 left-2.5 z-10 inline-flex items-center gap-1.5 rounded-full border border-white/40 bg-[#252525]/82 px-2.5 py-1 text-[11px] font-bold text-white shadow-sm backdrop-blur-xs">
-                              <Images className="h-3.5 w-3.5 text-[#F1D16F]" />
-                              <span>
-                                {visualCount} visuel{visualCount > 1 ? 's' : ''} associé{visualCount > 1 ? 's' : ''}
-                              </span>
-                            </span>
-                            <button
-                              type="button"
-                              aria-label={`Agrandir les visuels de ${project.title}`}
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                setLightbox({
-                                  assets: project.visuals,
-                                  index: 0,
-                                  title: project.title,
-                                });
-                              }}
-                              className="absolute top-2.5 right-2.5 z-10 inline-flex items-center gap-1 rounded-full border border-white/40 bg-[#252525]/65 px-2.5 py-1 text-[10px] font-semibold text-white shadow-sm transition-transform hover:scale-105 hover:bg-[#252525] cursor-pointer"
-                            >
-                              <Maximize2 className="h-3 w-3" />
-                              <span>Voir en grand</span>
-                            </button>
-                            <span
-                              aria-hidden="true"
-                              className="pointer-events-none absolute right-2.5 bottom-2.5 max-w-[90%] truncate rounded-full border border-white/25 bg-[#252525]/45 px-2.5 py-0.5 text-[10px] font-medium text-white/95 select-none"
-                            >
-                              © Cédrine Pigeon-Schneider · Création originale — Tous droits réservés
-                            </span>
-                          </>
-                        ) : (
-                          <div className="flex h-full w-full flex-col justify-between p-5">
-                            <span className="font-hand text-xl text-[#252525]/70 dark:text-[#F5EBDD]/75">
-                              {project.category}
-                            </span>
-                            <div className="space-y-1.5">
-                              <p className="text-xs font-semibold text-[#252525]/60 dark:text-[#F5EBDD]/65">
-                                Livrables
-                              </p>
-                              <p className="font-display text-base font-semibold leading-snug text-[#252525] dark:text-[#F5EBDD]">
-                                {project.deliverables.join(' · ')}
-                              </p>
-                            </div>
-                          </div>
-                        )}
-                      </div>
-
-                      {visualCount > 1 && (
-                        <div className="mt-3 flex items-center gap-2">
-                          <div className="grid flex-1 grid-cols-3 gap-2">
-                            {project.visuals.slice(0, 3).map((vis, visIdx) => (
-                              <button
-                                key={vis.id}
-                                type="button"
-                                aria-label={`Voir le visuel ${visIdx + 1} sur ${visualCount} : ${vis.caption || project.title}`}
-                                onClick={(e) => {
-                                  e.stopPropagation();
-                                  setLightbox({
-                                    assets: project.visuals,
-                                    index: visIdx,
-                                    title: project.title,
-                                  });
-                                }}
-                                className="group/thumb relative aspect-[4/3] overflow-hidden rounded-xl border border-[#252525]/12 bg-[#F5EBDD]/60 transition-transform duration-200 hover:-translate-y-0.5 hover:border-[#C94F7C] cursor-pointer dark:border-[#F5EBDD]/15 dark:bg-[#24201E]"
-                              >
-                                <img
-                                  src={withBase(vis.url)}
-                                  alt={vis.alt || vis.caption || project.title}
-                                  loading="lazy"
-                                  draggable={false}
-                                  className="h-full w-full object-cover transition-transform duration-300 group-hover/thumb:scale-105"
-                                />
-                                <span className="pointer-events-none absolute bottom-1 left-1 rounded bg-[#252525]/75 px-1.5 py-0.5 text-[9px] font-bold text-white">
-                                  {visIdx + 1}/{visualCount}
-                                </span>
-                              </button>
-                            ))}
-                          </div>
-                        </div>
-                      )}
-
-                      <div className="mt-4 flex flex-wrap items-center justify-between gap-2 text-xs">
-                        <span className="font-medium text-[#252525]/70 dark:text-[#F5EBDD]/70">
-                          {project.category}
-                        </span>
-                        {visualCount > 0 && (
-                          <span className="inline-flex items-center gap-1.5 rounded-lg bg-[#C94F7C]/12 px-2.5 py-1 font-bold text-[#C94F7C] dark:bg-[#F08AA8]/15 dark:text-[#F08AA8]">
-                            <Images className="h-3.5 w-3.5" />
-                            <span>
-                              {visualCount} visuel{visualCount > 1 ? 's' : ''} associé{visualCount > 1 ? 's' : ''}
-                            </span>
-                          </span>
-                        )}
-                      </div>
-
-                      <h3 className="font-display mt-2 text-xl font-bold leading-snug text-[#252525] group-hover:text-[#C94F7C] transition-colors dark:text-[#F5EBDD] dark:group-hover:text-[#F08AA8]">
-                        {project.title}
-                      </h3>
-
-                      <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-[#252525]/80 dark:text-[#F5EBDD]/80">
-                        {project.challenge}
-                      </p>
-
-                      {project.externalUrl && (
-                        <div className="mt-3.5 space-y-1.5">
-                          <a
-                            href={project.externalUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            onClick={(e) => e.stopPropagation()}
-                            className="inline-flex items-center gap-1.5 text-xs font-bold text-[#C94F7C] underline decoration-[#C94F7C]/55 underline-offset-4 transition-colors hover:text-[#252525] dark:text-[#F08AA8] dark:decoration-[#F08AA8]/55 dark:hover:text-[#F5EBDD]"
-                          >
-                            <ExternalLink className="h-3.5 w-3.5 shrink-0" />
-                            <span>{project.externalLabel || 'Visiter le site internet'}</span>
-                          </a>
-                          {project.externalNote && (
-                            <p className="text-[11px] leading-snug italic text-[#252525]/65 dark:text-[#F5EBDD]/65">
-                              {project.externalNote}
-                            </p>
-                          )}
-                        </div>
-                      )}
-                    </div>
-
-                    <div className="mt-5 flex items-center justify-between border-t border-[#252525]/10 pt-3.5 text-xs font-semibold text-[#252525] dark:border-[#F5EBDD]/15 dark:text-[#F5EBDD]">
-                      <span>Ouvrir la fiche projet</span>
-                      <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#F5EBDD] transition-transform duration-200 group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:bg-[#252525] group-hover:text-white dark:bg-[#3A332C] dark:text-[#F5EBDD] dark:group-hover:bg-[#F5EBDD] dark:group-hover:text-[#252525]">
-                        <ArrowUpRight className="h-4 w-4" />
-                      </span>
-                    </div>
-                  </motion.article>
-                );
-              })}
-            </AnimatePresence>
-          </motion.div>
+            {extraProjects.length > 0 && (
+              <CollapsibleSection
+                kicker="Explorer toute la galerie"
+                title={`Afficher les ${extraProjects.length} autres réalisations & études de cas`}
+                badge={`${extraProjects.length} projets complémentaires`}
+                summary={extraProjects.map((p) => p.title).join(' · ')}
+                headerAccentClass="text-[#8D690B] dark:text-[#F5D87A]"
+                reducedMotion={reducedMotion}
+              >
+                <div className="grid grid-cols-1 gap-7 md:grid-cols-2 lg:grid-cols-3">
+                  {extraProjects.map((project, idx) => renderProjectCard(project, idx))}
+                </div>
+              </CollapsibleSection>
+            )}
+          </div>
         )}
       </div>
 

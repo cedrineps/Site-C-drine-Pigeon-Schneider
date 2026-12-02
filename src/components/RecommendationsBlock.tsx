@@ -41,20 +41,10 @@ export function RecommendationsBlock({ reducedMotion }: RecommendationsBlockProp
   }, [activeLetter]);
 
   return (
-    <div id="recommendations" className="scroll-mt-28">
-      <div className="mb-6 flex flex-wrap items-baseline justify-between gap-3">
-        <div>
-          <p className="font-hand text-2xl font-bold text-[#C94F7C] dark:text-[#F08AA8]">
-            Témoignages &amp; documents officiels
-          </p>
-          <h3 className="font-display text-2xl font-bold text-[#252525] dark:text-[#F5EBDD] sm:text-3xl">
-            Lettres de recommandation
-          </h3>
-        </div>
-        <span className="font-hand text-xl text-[#252525]/75 dark:text-[#F5EBDD]/75">
-          Regards académique &amp; professionnel
-        </span>
-      </div>
+    <div>
+      <p className="mb-5 font-hand text-xl text-[#252525]/75 dark:text-[#F5EBDD]/75">
+        Regards académique &amp; professionnel — cliquez sur « Consulter le document » pour lire ou télécharger chaque attestation :
+      </p>
 
       <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
         {RECOMMENDATIONS.map((item, idx) => {

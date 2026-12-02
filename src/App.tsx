@@ -52,6 +52,8 @@ export default function App() {
   const [studioOpen, setStudioOpen] = useState(false);
   const [hasBackendApi, setHasBackendApi] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
+  const [openRecommendationsSignal, setOpenRecommendationsSignal] = useState(0);
+  const [openContactFormSignal, setOpenContactFormSignal] = useState(0);
   const [darkMode, setDarkMode] = useState<boolean>(() => {
     if (typeof window === 'undefined') return false;
     try {
@@ -146,11 +148,19 @@ export default function App() {
 
   const handleNavigate = useCallback(
     (sectionId: string, theme: SectionTheme) => {
+      if (sectionId === 'recommendations') {
+        setOpenRecommendationsSignal((n) => n + 1);
+      } else if (sectionId === 'contact-form') {
+        setOpenContactFormSignal((n) => n + 1);
+      }
+
       const el = document.getElementById(sectionId);
       if (!el) return;
 
       if (reducedMotion) {
-        el.scrollIntoView({ behavior: 'auto' });
+        requestAnimationFrame(() => {
+          el.scrollIntoView({ behavior: 'auto' });
+        });
         setActiveSection(sectionId);
         setActiveTheme(theme);
         return;
@@ -234,6 +244,7 @@ export default function App() {
           portrait={portfolio.portrait}
           reducedMotion={reducedMotion}
           darkMode={darkMode}
+          openRecommendationsSignal={openRecommendationsSignal}
         />
 
         <KineticMarquee
@@ -265,6 +276,7 @@ export default function App() {
           hasBackendApi={hasBackendApi}
           onOpenStudio={() => setStudioOpen(true)}
           reducedMotion={reducedMotion}
+          openContactFormSignal={openContactFormSignal}
         />
       </main>
 

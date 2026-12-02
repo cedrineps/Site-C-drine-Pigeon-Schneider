@@ -600,6 +600,17 @@ export const CONTACT_INFO = {
   city: 'Chessy (77700)',
 };
 
+export const PUBLISHED_BOOK = {
+  title: 'Les tréfonds de TWC : un monde à part',
+  author: 'Cédrine Pigeon-Schneider',
+  ebookStatus: 'E-book disponible sur Amazon Kindle',
+  paperbackStatus: 'Format broché en cours de parution',
+  summary:
+    'Premier livre publié en format numérique sur Amazon Kindle — l’édition brochée est actuellement en préparation.',
+  url: 'https://www.amazon.fr/tr%C3%A9fonds-TWC-monde-%C3%A0-part-ebook/dp/B0HSPVSHCX',
+  ctaLabel: 'Lire sur Amazon Kindle',
+};
+
 export interface RecommendationLetter {
   id: string;
   author: string;

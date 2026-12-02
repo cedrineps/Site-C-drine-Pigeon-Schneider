@@ -1,10 +1,11 @@
-import { FormEvent, useState } from 'react';
-import { AlertCircle, Check, CheckCircle2, Copy, Mail, Send } from 'lucide-react';
-import { motion } from 'motion/react';
+import { FormEvent, useEffect, useState } from 'react';
+import { AlertCircle, Check, CheckCircle2, ChevronDown, Copy, Mail, Send } from 'lucide-react';
+import { AnimatePresence, motion } from 'motion/react';
 import { CONTACT_INFO } from '../data/initialPortfolio';
 
 interface ContactFormProps {
   reducedMotion: boolean;
+  openSignal?: number;
 }
 
 interface FormState {
@@ -29,13 +30,20 @@ const INITIAL_FORM: FormState = {
 
 const WEB3FORMS_KEY = (import.meta.env.VITE_WEB3FORMS_ACCESS_KEY || '').trim();
 
-export function ContactForm({ reducedMotion }: ContactFormProps) {
+export function ContactForm({ reducedMotion, openSignal = 0 }: ContactFormProps) {
+  const [formOpen, setFormOpen] = useState(false);
   const [form, setForm] = useState<FormState>(INITIAL_FORM);
   const [submitting, setSubmitting] = useState(false);
   const [validationError, setValidationError] = useState<string | null>(null);
   const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle');
   const [errorDetail, setErrorDetail] = useState<string | null>(null);
   const [copiedFallback, setCopiedFallback] = useState(false);
+
+  useEffect(() => {
+    if (openSignal > 0) {
+      setFormOpen(true);
+    }
+  }, [openSignal]);
 
   const updateField = (key: keyof FormState, value: string) => {
     setForm((prev) => ({ ...prev, [key]: value }));
@@ -216,21 +224,45 @@ export function ContactForm({ reducedMotion }: ContactFormProps) {
         className="pointer-events-none absolute -top-3 right-12 h-6 w-24 rotate-1 rounded-sm bg-[#F1D16F]/85 opacity-90 shadow-xs"
       />
 
-      <div className="flex flex-col justify-between gap-2 border-b border-[#252525]/10 pb-4 dark:border-[#F5EBDD]/15 sm:flex-row sm:items-end">
-        <div>
-          <p className="font-hand text-2xl font-bold text-[#C94F7C] dark:text-[#F08AA8]">
-            Écrire un message
-          </p>
-          <h3 className="font-display text-2xl font-bold text-[#252525] dark:text-[#F5EBDD]">
-            Formulaire de contact
-          </h3>
-        </div>
-        <p className="text-xs text-[#252525]/65 dark:text-[#F5EBDD]/65">
-          Envoyé directement à <span className="font-semibold">{CONTACT_INFO.email}</span>
-        </p>
+      <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+        <button
+          type="button"
+          onClick={() => setFormOpen((prev) => !prev)}
+          aria-expanded={formOpen}
+          className="flex flex-1 items-center justify-between gap-4 text-left cursor-pointer"
+        >
+          <div>
+            <p className="font-hand text-2xl font-bold text-[#C94F7C] dark:text-[#F08AA8]">
+              Écrire un message
+            </p>
+            <h3 className="font-display text-2xl font-bold text-[#252525] dark:text-[#F5EBDD]">
+              Formulaire de contact
+            </h3>
+            <p className="mt-1 text-xs text-[#252525]/65 dark:text-[#F5EBDD]/65">
+              Envoyé directement à <span className="font-semibold">{CONTACT_INFO.email}</span>
+            </p>
+          </div>
+
+          <span className="inline-flex shrink-0 items-center gap-2 rounded-full border border-[#252525]/15 bg-[#F5EBDD]/75 px-4 py-2 text-xs font-semibold text-[#252525] transition-colors hover:bg-[#252525] hover:text-white dark:border-[#F5EBDD]/15 dark:bg-[#1E1A1C] dark:text-[#F5EBDD] dark:hover:bg-[#F5EBDD] dark:hover:text-[#252525]">
+            <span>{formOpen ? 'Réduire' : 'Ouvrir le formulaire'}</span>
+            <ChevronDown
+              className={`h-4 w-4 transition-transform duration-300 ${formOpen ? 'rotate-180' : ''}`}
+            />
+          </span>
+        </button>
       </div>
 
-      {submitStatus === 'success' ? (
+      <AnimatePresence initial={false}>
+        {formOpen && (
+          <motion.div
+            initial={reducedMotion ? { opacity: 1 } : { height: 0, opacity: 0 }}
+            animate={{ height: 'auto', opacity: 1 }}
+            exit={reducedMotion ? { opacity: 0 } : { height: 0, opacity: 0 }}
+            transition={{ duration: reducedMotion ? 0 : 0.28 }}
+            className="overflow-hidden"
+          >
+            <div className="mt-4 border-t border-[#252525]/10 pt-2 dark:border-[#F5EBDD]/15">
+              {submitStatus === 'success' ? (
         <div className="mt-6 rounded-2xl border border-[#4F6638]/25 bg-[#D9E1CC]/45 p-6 text-center dark:border-[#C5D9AA]/25 dark:bg-[#263022]/75">
           <CheckCircle2 className="mx-auto h-10 w-10 text-[#4F6638] dark:text-[#C5D9AA]" />
           <h4 className="font-display mt-3 text-xl font-bold text-[#252525] dark:text-[#F5EBDD]">
@@ -461,6 +493,10 @@ export function ContactForm({ reducedMotion }: ContactFormProps) {
           </div>
         </form>
       )}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }

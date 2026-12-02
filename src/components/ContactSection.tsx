@@ -3,6 +3,7 @@ import {
   Briefcase,
   Calendar,
   Check,
+  ChevronDown,
   Copy,
   Download,
   ExternalLink,
@@ -10,7 +11,7 @@ import {
   Mail,
   MapPin,
 } from 'lucide-react';
-import { motion } from 'motion/react';
+import { AnimatePresence, motion } from 'motion/react';
 import { APPRENTICESHIP_DETAILS, CONTACT_INFO } from '../data/initialPortfolio';
 import { ContactForm } from './ContactForm';
 import { CvPreviewCard } from './CvPreviewCard';
@@ -21,15 +22,18 @@ interface ContactSectionProps {
   hasBackendApi?: boolean;
   onOpenStudio: () => void;
   reducedMotion: boolean;
+  openContactFormSignal?: number;
 }
 
 export function ContactSection({
   hasBackendApi = false,
   onOpenStudio,
   reducedMotion,
+  openContactFormSignal = 0,
 }: ContactSectionProps) {
   const cvHref = hasBackendApi ? '/api/cv' : withBase(STATIC_CV_PDF_PATH);
   const [copied, setCopied] = useState(false);
+  const [missionsOpen, setMissionsOpen] = useState(false);
 
   const handleCopyEmail = async () => {
     try {
@@ -137,23 +141,56 @@ export function ContactSection({
             </div>
 
             <div className="mt-6 border-t border-[#252525]/10 pt-5 dark:border-[#F5EBDD]/15">
-              <p className="text-xs font-semibold text-[#252525]/60 dark:text-[#F5EBDD]/65">
-                Missions recherchées
-              </p>
-              <ul className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-                {APPRENTICESHIP_DETAILS.missions.map((mission) => (
-                  <li
-                    key={mission}
-                    className="flex items-start gap-2 text-sm leading-snug text-[#252525]/90 dark:text-[#F5EBDD]/88"
+              <button
+                type="button"
+                onClick={() => setMissionsOpen((prev) => !prev)}
+                aria-expanded={missionsOpen}
+                className="flex w-full items-center justify-between gap-3 rounded-2xl border border-[#252525]/10 bg-[#F5EBDD]/45 px-4 py-3 text-left transition-colors hover:bg-[#F5EBDD]/80 cursor-pointer dark:border-[#F5EBDD]/12 dark:bg-[#1E191B]/70 dark:hover:bg-white/5"
+              >
+                <div>
+                  <p className="text-xs font-semibold text-[#C94F7C] dark:text-[#F08AA8]">
+                    Missions recherchées ({APPRENTICESHIP_DETAILS.missions.length} axes)
+                  </p>
+                  {!missionsOpen && (
+                    <p className="mt-0.5 text-xs text-[#252525]/70 dark:text-[#F5EBDD]/70">
+                      Analyse produit/service · Cibles &amp; stratégie · Ligne directrice visuels &amp; vidéos · KPI
+                    </p>
+                  )}
+                </div>
+                <span className="inline-flex shrink-0 items-center gap-1.5 text-xs font-semibold text-[#252525] dark:text-[#F5EBDD]">
+                  <span>{missionsOpen ? 'Réduire' : 'Déplier'}</span>
+                  <ChevronDown
+                    className={`h-4 w-4 transition-transform duration-300 ${
+                      missionsOpen ? 'rotate-180' : ''
+                    }`}
+                  />
+                </span>
+              </button>
+
+              <AnimatePresence initial={false}>
+                {missionsOpen && (
+                  <motion.ul
+                    initial={reducedMotion ? { opacity: 1 } : { height: 0, opacity: 0 }}
+                    animate={{ height: 'auto', opacity: 1 }}
+                    exit={reducedMotion ? { opacity: 0 } : { height: 0, opacity: 0 }}
+                    transition={{ duration: reducedMotion ? 0 : 0.24 }}
+                    className="mt-3 grid grid-cols-1 gap-2.5 overflow-hidden sm:grid-cols-2"
                   >
-                    <span
-                      aria-hidden="true"
-                      className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#C94F7C] dark:bg-[#F08AA8]"
-                    />
-                    <span>{mission}</span>
-                  </li>
-                ))}
-              </ul>
+                    {APPRENTICESHIP_DETAILS.missions.map((mission) => (
+                      <li
+                        key={mission}
+                        className="flex items-start gap-2 text-sm leading-snug text-[#252525]/90 dark:text-[#F5EBDD]/88"
+                      >
+                        <span
+                          aria-hidden="true"
+                          className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#C94F7C] dark:bg-[#F08AA8]"
+                        />
+                        <span>{mission}</span>
+                      </li>
+                    ))}
+                  </motion.ul>
+                )}
+              </AnimatePresence>
             </div>
           </motion.div>
 
@@ -239,7 +276,7 @@ export function ContactSection({
 
         {/* Interactive Contact Form */}
         <ScrollReveal reducedMotion={reducedMotion} yOffset={24}>
-          <ContactForm reducedMotion={reducedMotion} />
+          <ContactForm reducedMotion={reducedMotion} openSignal={openContactFormSignal} />
         </ScrollReveal>
 
         {/* Interactive PDF CV Preview */}

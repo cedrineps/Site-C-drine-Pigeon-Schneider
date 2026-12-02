@@ -39,7 +39,7 @@ export function CvPreviewCard({ hasBackendApi = false }: CvPreviewCardProps) {
   const downloadHref = hasBackendApi ? '/api/cv' : staticCvUrl;
   const containerRef = useRef<HTMLDivElement>(null);
   const [containerWidth, setContainerWidth] = useState<number>(720);
-  const [expanded, setExpanded] = useState(true);
+  const [expanded, setExpanded] = useState(false);
   const [numPages, setNumPages] = useState<number>(1);
   const [pageNumber, setPageNumber] = useState<number>(1);
   const [scale, setScale] = useState<number | 'fit'>('fit');
@@ -221,8 +221,9 @@ export function CvPreviewCard({ hasBackendApi = false }: CvPreviewCardProps) {
             onClick={() => setExpanded((prev) => !prev)}
             aria-expanded={expanded}
             aria-label={expanded ? 'Réduire l’aperçu du CV' : 'Afficher l’aperçu du CV'}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#252525]/15 bg-[#F5EBDD]/70 text-[#252525] hover:bg-[#F5EBDD] cursor-pointer dark:border-[#F5EBDD]/15 dark:bg-[#1E1A1C] dark:text-[#F5EBDD] dark:hover:bg-[#362D32]"
+            className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full border border-[#252525]/15 bg-[#F5EBDD]/70 px-3.5 py-1.5 text-xs font-semibold text-[#252525] hover:bg-[#F5EBDD] whitespace-nowrap cursor-pointer dark:border-[#F5EBDD]/15 dark:bg-[#1E1A1C] dark:text-[#F5EBDD] dark:hover:bg-[#362D32]"
           >
+            <span>{expanded ? 'Réduire' : 'Afficher l’aperçu'}</span>
             {expanded ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
           </button>
         </div>
