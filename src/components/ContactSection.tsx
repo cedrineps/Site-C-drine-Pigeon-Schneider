@@ -13,7 +13,7 @@ import {
 } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { APPRENTICESHIP_DETAILS, CONTACT_INFO } from '../data/initialPortfolio';
-import { ContactForm } from './ContactForm';
+import { CalendarBooking } from './CalendarBooking';
 import { CvPreviewCard } from './CvPreviewCard';
 import { ScrollReveal } from './ScrollReveal';
 import { STATIC_CV_PDF_PATH, withBase } from '../utils/assetUrl';
@@ -62,10 +62,9 @@ export function ContactSection({
             Let&rsquo;s make it happen!
           </h2>
           <p className="mt-3 text-base leading-relaxed text-[#252525]/85 dark:text-[#F5EBDD]/82">
-            Vous recherchez une alternante tournée vers la <strong>stratégie marketing</strong> —
-            comprendre le produit ou service, cibler le marché, définir comment le vendre et guider
-            la ligne directrice des visuels et vidéos publicitaires ? Échangeons sur vos prochains
-            enjeux.
+            Disponible immédiatement pour une <strong>alternance de 2 ans (2026–2028)</strong>{' '}
+            autour de Chessy ou le long du RER A jusqu&rsquo;à Paris : réservez directement un
+            créneau d&rsquo;échange ci-dessous ou téléchargez mon CV.
           </p>
         </motion.div>
 
@@ -153,7 +152,7 @@ export function ContactSection({
                   </p>
                   {!missionsOpen && (
                     <p className="mt-0.5 text-xs text-[#252525]/70 dark:text-[#F5EBDD]/70">
-                      Analyse produit/service · Cibles &amp; stratégie · Ligne directrice visuels &amp; vidéos · KPI
+                      Stratégie marketing · Conseil en neuromarketing · SWOT, Porter, PESTEL · Outils IA &amp; Orca
                     </p>
                   )}
                 </div>
@@ -203,13 +202,13 @@ export function ContactSection({
             className="flex flex-col justify-between rounded-[28px] bg-[#252525] p-7 text-white shadow-[0_24px_50px_-18px_rgba(37,37,37,0.45)] dark:border dark:border-[#E7B6C5]/25 dark:bg-[#33242B] lg:col-span-5"
           >
             <div>
-              <p className="font-hand text-2xl text-[#E7B6C5]">Prenons rendez-vous</p>
+              <p className="font-hand text-2xl text-[#E7B6C5]">Coordonnées</p>
               <h3 className="font-display mt-1 text-2xl font-bold text-white">
                 Contact direct
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-white/80">
-                Pour convenir d&rsquo;un entretien, recevoir un dossier complet ou discuter d&rsquo;une
-                opportunité d&rsquo;alternance :
+                Pour m&rsquo;écrire directement, consulter mon profil LinkedIn ou télécharger mon
+                dossier de candidature :
               </p>
 
               {/* Email explicitly visible in full text */}
@@ -274,9 +273,9 @@ export function ContactSection({
           </motion.div>
         </div>
 
-        {/* Interactive Contact Form */}
+        {/* Interactive Appointment Calendar Widget */}
         <ScrollReveal reducedMotion={reducedMotion} yOffset={24}>
-          <ContactForm reducedMotion={reducedMotion} openSignal={openContactFormSignal} />
+          <CalendarBooking reducedMotion={reducedMotion} openSignal={openContactFormSignal} />
         </ScrollReveal>
 
         {/* Interactive PDF CV Preview */}

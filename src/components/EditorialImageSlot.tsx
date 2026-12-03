@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Camera, Maximize2, Palette, Sparkles } from 'lucide-react';
+import { Camera, ExternalLink, Maximize2, Palette, Play, Sparkles } from 'lucide-react';
 import { motion } from 'motion/react';
 import { MediaAsset } from '../types/portfolio';
 import { withBase } from '../utils/assetUrl';
@@ -16,6 +16,8 @@ interface EditorialImageSlotProps {
   priority?: boolean;
   fitContain?: boolean;
   onClick?: () => void;
+  href?: string;
+  linkLabel?: string;
 }
 
 export function EditorialImageSlot({
@@ -30,10 +32,13 @@ export function EditorialImageSlot({
   priority = false,
   fitContain = false,
   onClick,
+  href,
+  linkLabel,
 }: EditorialImageSlotProps) {
   const [imgFailed, setImgFailed] = useState(false);
   const hasValidImage = Boolean(asset?.url && !imgFailed);
-  const isInteractive = Boolean(onClick);
+  const isExternalLink = Boolean(href);
+  const isInteractive = Boolean(onClick || href);
 
   const fallbackGradients: Record<EditorialImageSlotProps['variant'], string> = {
     portrait:
@@ -46,39 +51,8 @@ export function EditorialImageSlot({
       'from-[#E5DBF7] via-[#F5EBDD] to-[#D9E1CC] dark:from-[#342B42] dark:via-[#2B2523] dark:to-[#293226]',
   };
 
-  return (
-    <motion.div
-      onClick={onClick}
-      role={isInteractive ? 'button' : undefined}
-      tabIndex={isInteractive ? 0 : undefined}
-      data-cursor={isInteractive ? 'Agrandir' : undefined}
-      onKeyDown={
-        onClick
-          ? (e) => {
-              if (e.key === 'Enter' || e.key === ' ') {
-                e.preventDefault();
-                onClick();
-              }
-            }
-          : undefined
-      }
-      initial={false}
-      animate={{ rotate: defaultRotate }}
-      whileHover={
-        isInteractive
-          ? {
-              rotate: 0,
-              scale: 1.025,
-              y: -5,
-            }
-          : undefined
-      }
-      whileTap={isInteractive ? { scale: 0.985 } : undefined}
-      transition={{ type: 'spring', stiffness: 420, damping: 28 }}
-      className={`relative transform-gpu will-change-transform rounded-[26px] border border-[#252525]/10 bg-white p-3 pb-8 shadow-[0_20px_44px_-16px_rgba(37,37,37,0.18)] transition-colors duration-400 dark:border-[#F5EBDD]/15 dark:bg-[#2C2725] dark:shadow-[0_22px_46px_-14px_rgba(0,0,0,0.55)] ${
-        isInteractive ? 'group cursor-pointer' : ''
-      } ${className}`}
-    >
+  const innerContent = (
+    <>
       {/* Scrapbook Washi Tape Strip */}
       <div
         aria-hidden="true"
@@ -112,14 +86,25 @@ export function EditorialImageSlot({
                 isInteractive ? 'transition-transform duration-300 ease-out group-hover:scale-[1.03]' : ''
               } ${fitContain ? 'object-contain p-1.5' : 'object-cover object-top'}`}
             />
-            {isInteractive && (
+            {isExternalLink ? (
               <>
-                <span className="pointer-events-none absolute top-2.5 right-2.5 inline-flex items-center gap-1 rounded-full border border-white/40 bg-[#252525]/65 px-2.5 py-1 text-[10px] font-semibold text-white shadow-sm transition-transform duration-200 group-hover:scale-105">
-                  <Maximize2 className="h-3 w-3" />
-                  <span>Agrandir</span>
+                <span className="pointer-events-none absolute top-2.5 right-2.5 inline-flex items-center gap-1.5 rounded-full border border-white/45 bg-[#252525]/78 px-3 py-1.5 text-[11px] font-semibold text-white shadow-sm backdrop-blur-xs transition-transform duration-200 group-hover:scale-105 group-hover:bg-[#C94F7C]">
+                  <Play className="h-3 w-3 fill-current" />
+                  <span>{linkLabel || 'Voir la vidéo'}</span>
+                  <ExternalLink className="h-3 w-3" />
                 </span>
                 <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#252525]/45 via-transparent to-transparent opacity-0 transition-opacity duration-200 group-hover:opacity-100" />
               </>
+            ) : (
+              isInteractive && (
+                <>
+                  <span className="pointer-events-none absolute top-2.5 right-2.5 inline-flex items-center gap-1 rounded-full border border-white/40 bg-[#252525]/65 px-2.5 py-1 text-[10px] font-semibold text-white shadow-sm transition-transform duration-200 group-hover:scale-105">
+                    <Maximize2 className="h-3 w-3" />
+                    <span>Agrandir</span>
+                  </span>
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#252525]/45 via-transparent to-transparent opacity-0 transition-opacity duration-200 group-hover:opacity-100" />
+                </>
+              )
             )}
             {variant !== 'portrait' && (
               <div
@@ -173,11 +158,65 @@ export function EditorialImageSlot({
           {asset?.caption || fallbackTitle}
         </p>
         {isInteractive && (
-          <span className="font-hand text-sm text-[#252525]/55 opacity-0 transition-opacity duration-200 group-hover:opacity-100 dark:text-[#F5EBDD]/60">
+          <span className="font-hand text-sm text-[#252525]/65 transition-opacity duration-200 dark:text-[#F5EBDD]/65">
             ↗
           </span>
         )}
       </div>
+    </>
+  );
+
+  const sharedMotionProps = {
+    initial: false as const,
+    animate: { rotate: defaultRotate },
+    whileHover: isInteractive
+      ? {
+          rotate: 0,
+          scale: 1.025,
+          y: -5,
+        }
+      : undefined,
+    whileTap: isInteractive ? { scale: 0.985 } : undefined,
+    transition: { type: 'spring' as const, stiffness: 420, damping: 28 },
+    className: `relative block transform-gpu will-change-transform rounded-[26px] border border-[#252525]/10 bg-white p-3 pb-8 shadow-[0_20px_44px_-16px_rgba(37,37,37,0.18)] transition-colors duration-400 dark:border-[#F5EBDD]/15 dark:bg-[#2C2725] dark:shadow-[0_22px_46px_-14px_rgba(0,0,0,0.55)] ${
+      isInteractive ? 'group cursor-pointer' : ''
+    } ${className}`,
+  };
+
+  if (href) {
+    return (
+      <motion.a
+        href={href}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={linkLabel ? `${asset?.caption || fallbackTitle} — ${linkLabel}` : fallbackTitle}
+        data-cursor="Vidéo"
+        {...sharedMotionProps}
+      >
+        {innerContent}
+      </motion.a>
+    );
+  }
+
+  return (
+    <motion.div
+      onClick={onClick}
+      role={isInteractive ? 'button' : undefined}
+      tabIndex={isInteractive ? 0 : undefined}
+      data-cursor={isInteractive ? 'Agrandir' : undefined}
+      onKeyDown={
+        onClick
+          ? (e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                onClick();
+              }
+            }
+          : undefined
+      }
+      {...sharedMotionProps}
+    >
+      {innerContent}
     </motion.div>
   );
 }

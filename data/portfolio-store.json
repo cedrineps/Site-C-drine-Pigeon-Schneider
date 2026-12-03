@@ -1,11 +1,11 @@
 {
   "published": {
     "portrait": {
-      "id": "cedrine-cv-portrait",
-      "url": "/assets/extracted/cv_1.png",
-      "alt": "Portrait naturel de Cédrine Pigeon-Schneider",
-      "caption": "Cédrine Pigeon-Schneider",
-      "updatedAt": "2026-11-16T00:00:00.000Z"
+      "id": "cedrine-kickoff-2026",
+      "url": "/src/assets/images/kickoff_interview_hd_1796321331112.jpg",
+      "alt": "Cédrine Pigeon-Schneider interviewée lors du KickOff 2026 de son école",
+      "caption": "Vidéo du KickOff 2026",
+      "updatedAt": "2026-12-03T18:10:00.000Z"
     },
     "artisticPhoto": {
       "id": "cedrine-secondary-portrait",
@@ -430,11 +430,11 @@
   },
   "draft": {
     "portrait": {
-      "id": "cedrine-cv-portrait",
-      "url": "/assets/extracted/cv_1.png",
-      "alt": "Portrait naturel de Cédrine Pigeon-Schneider",
-      "caption": "Cédrine Pigeon-Schneider",
-      "updatedAt": "2026-11-16T00:00:00.000Z"
+      "id": "cedrine-kickoff-2026",
+      "url": "/src/assets/images/kickoff_interview_hd_1796321331112.jpg",
+      "alt": "Cédrine Pigeon-Schneider interviewée lors du KickOff 2026 de son école",
+      "caption": "Vidéo du KickOff 2026",
+      "updatedAt": "2026-12-03T18:10:00.000Z"
     },
     "artisticPhoto": {
       "id": "cedrine-secondary-portrait",

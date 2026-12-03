@@ -15,7 +15,7 @@ const NAV_LINKS: NavLinkItem[] = [
   { id: 'projects', label: 'Projets', theme: 'yellow' },
   { id: 'personality', label: 'Profil', theme: 'sage' },
   { id: 'contact', label: 'Contact', theme: 'pink' },
-  { id: 'contact-form', label: 'Formulaire', theme: 'pink' },
+  { id: 'contact-rdv', label: 'Prendre RDV', theme: 'pink' },
 ];
 
 const THEME_ACCENT: Record<SectionTheme, string> = {

@@ -1,95 +1,80 @@
-import { useState } from 'react';
 import {
-  ArrowDownRight,
   ArrowUpRight,
+  Award,
   BookOpen,
-  Compass,
+  Briefcase,
   Download,
   ExternalLink,
-  Layers,
-  Maximize2,
-  PenTool,
+  Scale,
   Search,
   Sparkles,
-  Users,
 } from 'lucide-react';
 import { motion } from 'motion/react';
 import {
   APPRENTICESHIP_DETAILS,
-  PROFILE_CARDS,
+  KICKOFF_VIDEO_URL,
   PUBLISHED_BOOK,
   REPERES_ITEMS,
 } from '../data/initialPortfolio';
-import { MediaAsset, ProjectItem, SectionTheme } from '../types/portfolio';
+import { MediaAsset, SectionTheme } from '../types/portfolio';
 import { EditorialImageSlot } from './EditorialImageSlot';
-import { ImageLightbox } from './ImageLightbox';
 import { ScrollReveal } from './ScrollReveal';
 import { STATIC_CV_PDF_PATH, withBase } from '../utils/assetUrl';
 
 interface HeroSectionProps {
   portrait: MediaAsset | null;
   artisticPhoto: MediaAsset | null;
-  featuredProjects: ProjectItem[];
   hasBackendApi?: boolean;
   reducedMotion: boolean;
   darkMode?: boolean;
   onNavigate: (sectionId: string, theme: SectionTheme) => void;
-  onSelectProject: (project: ProjectItem) => void;
 }
 
-const CARD_ICONS: Record<string, typeof Sparkles> = {
-  creative: PenTool,
-  stratege: Compass,
-  organisee: Layers,
-  relationnelle: Users,
-};
-
-const CARD_TARGETS: Record<string, { id: string; theme: SectionTheme }> = {
-  creative: { id: 'projects', theme: 'yellow' },
-  stratege: { id: 'projects', theme: 'yellow' },
-  organisee: { id: 'about', theme: 'coral' },
-  relationnelle: { id: 'contact', theme: 'pink' },
-};
-
-const DARK_CARD_STYLES: Record<string, { bg: string; border: string; accent: string }> = {
-  creative: {
-    bg: 'rgba(231, 164, 155, 0.16)',
-    border: 'rgba(231, 164, 155, 0.35)',
-    accent: '#F08AA8',
+const RECRUITER_HIGHLIGHTS = [
+  {
+    icon: Scale,
+    label: 'Master de droit (Bac+5)',
+    detail: 'Droit de la propriété intellectuelle & Droit des affaires (Toulouse 1 Capitole)',
+    accentClass: 'text-[#C94F7C] dark:text-[#F08AA8]',
+    bgClass: 'bg-[#F6DCD8]/65 dark:bg-[#3A262A]/75',
+    target: { id: 'about', theme: 'coral' as SectionTheme },
   },
-  stratege: {
-    bg: 'rgba(205, 184, 240, 0.16)',
-    border: 'rgba(205, 184, 240, 0.36)',
-    accent: '#D2BFF7',
+  {
+    icon: Briefcase,
+    label: 'Management & 5+ ans d’exp.',
+    detail: 'Ex-manager MMA (9 collaborateurs, KPI) · Juriste CDI (Covéa, Médiation) · INPI',
+    accentClass: 'text-[#6F4FA6] dark:text-[#D2BFF7]',
+    bgClass: 'bg-[#E9E0F8]/65 dark:bg-[#2E253D]/75',
+    target: { id: 'about', theme: 'coral' as SectionTheme },
   },
-  organisee: {
-    bg: 'rgba(217, 225, 204, 0.15)',
-    border: 'rgba(217, 225, 204, 0.34)',
-    accent: '#C5D9AA',
+  {
+    icon: Sparkles,
+    label: 'IA, Méthodes & Neuromarketing',
+    detail:
+      'Acquis de formation (SWOT, Porter, PESTEL, nudges, biais) · Outils ChatGPT, Claude, Google AI Studio, Orca',
+    accentClass: 'text-[#4F6638] dark:text-[#C5D9AA]',
+    bgClass: 'bg-[#D9E1CC]/65 dark:bg-[#263122]/75',
+    target: { id: 'personality', theme: 'sage' as SectionTheme },
   },
-  relationnelle: {
-    bg: 'rgba(241, 209, 111, 0.16)',
-    border: 'rgba(241, 209, 111, 0.35)',
-    accent: '#F5D87A',
+  {
+    icon: Award,
+    label: 'Profil recommandé & autrice',
+    detail: '3 recommandations officielles · Livre publié sur Amazon Kindle',
+    accentClass: 'text-[#8D690B] dark:text-[#F5D87A]',
+    bgClass: 'bg-[#FAF0CC]/75 dark:bg-[#38301B]/75',
+    target: { id: 'recommendations', theme: 'coral' as SectionTheme },
   },
-};
+];
 
 export function HeroSection({
   portrait,
   artisticPhoto,
-  featuredProjects,
   hasBackendApi = false,
   reducedMotion,
   darkMode = false,
   onNavigate,
-  onSelectProject,
 }: HeroSectionProps) {
   const cvHref = hasBackendApi ? '/api/cv' : withBase(STATIC_CV_PDF_PATH);
-  const [heroLightbox, setHeroLightbox] = useState<{
-    assets: MediaAsset[];
-    index: number;
-    title: string;
-  } | null>(null);
 
   return (
     <section
@@ -174,11 +159,12 @@ export function HeroSection({
               transition={{ duration: 0.7, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
               className="mt-5 max-w-xl text-base leading-relaxed text-[#252525]/85 dark:text-[#F5EBDD]/82 sm:text-[17px]"
             >
-              Issue du droit et du management, je me destine à la <strong>stratégie marketing pure</strong> et
-              recherche une <strong>alternance (2026–2028) près de Chessy (77)</strong> : comprendre en
-              profondeur le produit ou le service à vendre, identifier à qui et comment le vendre, puis
-              tracer la ligne directrice des visuels et vidéos publicitaires pour donner une cohérence
-              forte à chaque marque.
+              Titulaire d&rsquo;un <strong>Master en Droit de la propriété intellectuelle</strong>{' '}
+              et d&rsquo;un <strong>Mastère en Droit des affaires</strong>, avec plus de 5 ans
+              d&rsquo;expérience en entreprise et en management, je m&rsquo;oriente vers la{' '}
+              <strong>stratégie marketing</strong> et le <strong>conseil en neuromarketing</strong> :
+              comprendre les marchés et les leviers comportementaux pour bâtir des actions
+              cohérentes.
             </motion.p>
 
             {/* Primary & Secondary Pill CTAs */}
@@ -289,12 +275,14 @@ export function HeroSection({
                 <EditorialImageSlot
                   asset={portrait}
                   fallbackTitle="Portrait de Cédrine"
-                  fallbackHint="Portrait naturel à publier depuis votre espace privé"
+                  fallbackHint="Vidéo du KickOff 2026"
                   variant="portrait"
                   defaultRotate={1.8}
                   tapeColor="#E7A49B"
                   aspectClass="aspect-[4/5]"
                   priority
+                  href={KICKOFF_VIDEO_URL}
+                  linkLabel="Vidéo du KickOff"
                 />
               </motion.div>
 
@@ -317,15 +305,45 @@ export function HeroSection({
                 />
               </motion.div>
 
-              {/* Handwritten floating sticker note */}
-              <div className="pointer-events-none absolute bottom-10 left-0 z-20 hidden -rotate-6 rounded-2xl border border-white/90 bg-white/95 px-3.5 py-2 shadow-sm dark:border-[#F5EBDD]/20 dark:bg-[#2C2725] sm:block">
-                <p className="font-hand text-lg leading-tight text-[#252525] dark:text-[#F5EBDD]">
-                  Scrapbook &amp; stratégie ✦
-                </p>
-              </div>
             </div>
           </div>
         </div>
+
+        {/* Quick Recruiter Scan: Master de droit & Key Strengths */}
+        <motion.div
+          initial={reducedMotion ? false : { opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.5 }}
+          className="mt-10 grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-4"
+        >
+          {RECRUITER_HIGHLIGHTS.map((item) => {
+            const Icon = item.icon;
+            return (
+              <button
+                key={item.label}
+                type="button"
+                onClick={() => onNavigate(item.target.id, item.target.theme)}
+                data-cursor="Voir"
+                className="group flex items-start gap-3 rounded-2xl border border-white/85 bg-white/75 p-4 text-left shadow-[0_12px_28px_-16px_rgba(37,37,37,0.12)] backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:bg-white cursor-pointer dark:border-[#F5EBDD]/15 dark:bg-[#2A2523]/80 dark:hover:bg-[#332D2A]"
+              >
+                <span
+                  className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${item.bgClass} ${item.accentClass}`}
+                >
+                  <Icon className="h-4 w-4" />
+                </span>
+                <div className="min-w-0">
+                  <p className="font-display text-sm font-bold text-[#252525] group-hover:text-[#C94F7C] transition-colors dark:text-[#F5EBDD] dark:group-hover:text-[#F08AA8]">
+                    {item.label}
+                  </p>
+                  <p className="mt-0.5 text-xs leading-snug text-[#252525]/75 dark:text-[#F5EBDD]/75">
+                    {item.detail}
+                  </p>
+                </div>
+              </button>
+            );
+          })}
+        </motion.div>
 
         {/* Below Hero 1: Apprenticeship Search Bar Pill with pulsing status */}
         <motion.div
@@ -416,251 +434,37 @@ export function HeroSection({
           </motion.a>
         </motion.div>
 
-        {/* Below Hero 2: Living Profile Summary + 4 Colored Glass Cards */}
-        <div className="mt-16 sm:mt-20">
-          <motion.div
-            initial={reducedMotion ? false : { opacity: 0, y: 18 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.55 }}
-            className="mx-auto max-w-3xl text-center"
-          >
-            <p className="font-hand text-2xl font-bold text-[#C94F7C] dark:text-[#F08AA8]">
-              Cap sur la stratégie marketing pure
-            </p>
-            <h2 className="font-display headline-balance mt-2 text-2xl font-bold text-[#252525] dark:text-[#F5EBDD] sm:text-3xl">
-              Comprendre l&rsquo;offre, cibler le marché et guider la création publicitaire
-            </h2>
-            <p className="mt-4 text-sm leading-relaxed text-[#252525]/80 dark:text-[#F5EBDD]/80 sm:text-base">
-              Mon parcours raconte un transfert de compétences concret : j&rsquo;unis la rigueur
-              d&rsquo;analyse, de recherche et de rédaction acquise en droit à une vision globale du
-              marketing — analyser le produit ou service à vendre, définir à qui et comment le
-              proposer, bâtir la stratégie et poser la ligne directrice des visuels et vidéos
-              publicitaires.
-            </p>
-          </motion.div>
-
-          <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {PROFILE_CARDS.map((card, idx) => {
-              const Icon = CARD_ICONS[card.id] || Sparkles;
-              const target = CARD_TARGETS[card.id];
-              const darkStyle = DARK_CARD_STYLES[card.id];
-              return (
-                <motion.button
-                  key={card.id}
-                  type="button"
-                  initial={reducedMotion ? false : { opacity: 0, y: 24, rotate: idx % 2 === 0 ? -2 : 2 }}
-                  whileInView={{ opacity: 1, y: 0, rotate: 0 }}
-                  viewport={{ once: true, amount: 0.2 }}
-                  whileHover={
-                    reducedMotion
-                      ? undefined
-                      : { y: -8, rotate: idx % 2 === 0 ? -1.4 : 1.4, scale: 1.02 }
-                  }
-                  whileTap={reducedMotion ? undefined : { scale: 0.98 }}
-                  transition={{
-                    type: 'spring',
-                    stiffness: 260,
-                    damping: 20,
-                    delay: idx * 0.06,
-                  }}
-                  onClick={() => onNavigate(target.id, target.theme)}
-                  data-cursor="Ouvrir"
-                  style={{
-                    backgroundColor: darkMode && darkStyle ? darkStyle.bg : card.bg,
-                    borderColor: darkMode && darkStyle ? darkStyle.border : card.border,
-                  }}
-                  className="group flex flex-col justify-between rounded-[24px] border p-6 text-left backdrop-blur-md shadow-[0_14px_34px_-16px_rgba(37,37,37,0.12)] cursor-pointer transition-colors duration-400"
-                >
-                  <div>
-                    <div className="flex items-center justify-between">
-                      <span
-                        className="gloss-object flex h-11 w-11 items-center justify-center rounded-2xl border border-white/80 bg-white/75 transition-transform duration-300 group-hover:rotate-12 group-hover:scale-110 dark:border-[#F5EBDD]/20 dark:bg-[#24201E]/85"
-                        style={{ color: darkMode && darkStyle ? darkStyle.accent : card.accent }}
-                      >
-                        <Icon className="h-5 w-5" />
-                      </span>
-                      <ArrowUpRight className="h-4 w-4 text-[#252525]/55 transition-transform duration-200 group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:text-[#252525] dark:text-[#F5EBDD]/60 dark:group-hover:text-[#F5EBDD]" />
-                    </div>
-
-                    <h3 className="font-display mt-5 text-xl font-bold text-[#252525] dark:text-[#F5EBDD]">
-                      {card.title}
-                    </h3>
-
-                    <ul className="mt-3 space-y-2">
-                      {card.points.map((point) => (
-                        <li
-                          key={point}
-                          className="text-sm leading-snug text-[#252525]/85 dark:text-[#F5EBDD]/82"
-                        >
-                          {point}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </motion.button>
-              );
-            })}
-          </div>
-
-          {/* Repères Bar */}
-          <ScrollReveal reducedMotion={reducedMotion} delay={0.08} yOffset={16}>
-            <div className="mt-8 border-y border-[#252525]/12 py-4 dark:border-[#F5EBDD]/15">
-              <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-center text-xs font-medium text-[#252525]/80 dark:text-[#F5EBDD]/80 sm:text-sm">
-                {REPERES_ITEMS.map((item, idx) => (
-                  <span key={item} className="inline-flex items-center gap-4">
-                    {idx === 0 ? (
-                      <a
-                        href={APPRENTICESHIP_DETAILS.formationUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 underline decoration-[#C94F7C]/60 underline-offset-4 transition-colors hover:text-[#C94F7C] dark:decoration-[#F08AA8]/60 dark:hover:text-[#F08AA8]"
-                      >
-                        <span>{item}</span>
-                        <ExternalLink className="h-3 w-3 shrink-0" />
-                      </a>
-                    ) : (
+        {/* Repères Bar */}
+        <ScrollReveal reducedMotion={reducedMotion} delay={0.08} yOffset={16}>
+          <div className="mt-10 border-y border-[#252525]/12 py-4 dark:border-[#F5EBDD]/15">
+            <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-center text-xs font-medium text-[#252525]/80 dark:text-[#F5EBDD]/80 sm:text-sm">
+              {REPERES_ITEMS.map((item, idx) => (
+                <span key={item} className="inline-flex items-center gap-4">
+                  {idx === 0 ? (
+                    <a
+                      href={APPRENTICESHIP_DETAILS.formationUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 underline decoration-[#C94F7C]/60 underline-offset-4 transition-colors hover:text-[#C94F7C] dark:decoration-[#F08AA8]/60 dark:hover:text-[#F08AA8]"
+                    >
                       <span>{item}</span>
-                    )}
-                    {idx < REPERES_ITEMS.length - 1 && (
-                      <span aria-hidden="true" className="text-[#252525]/35 dark:text-[#F5EBDD]/35">
-                        ·
-                      </span>
-                    )}
-                  </span>
-                ))}
-              </div>
+                      <ExternalLink className="h-3 w-3 shrink-0" />
+                    </a>
+                  ) : (
+                    <span>{item}</span>
+                  )}
+                  {idx < REPERES_ITEMS.length - 1 && (
+                    <span aria-hidden="true" className="text-[#252525]/35 dark:text-[#F5EBDD]/35">
+                      ·
+                    </span>
+                  )}
+                </span>
+              ))}
             </div>
-          </ScrollReveal>
-        </div>
-
-        {/* Below Hero 3: Recent Projects Preview */}
-        <ScrollReveal reducedMotion={reducedMotion} yOffset={30} className="mt-16 sm:mt-20">
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <p className="font-hand text-2xl font-bold text-[#C94F7C] dark:text-[#F08AA8]">
-                Aperçu des réalisations
-              </p>
-              <h2 className="font-display text-2xl font-bold text-[#252525] dark:text-[#F5EBDD] sm:text-3xl">
-                Projets récents &amp; cas pratiques
-              </h2>
-            </div>
-            <button
-              type="button"
-              onClick={() => onNavigate('projects', 'yellow')}
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#252525] underline decoration-[#C94F7C] decoration-2 underline-offset-4 transition-colors hover:text-[#C94F7C] cursor-pointer dark:text-[#F5EBDD] dark:decoration-[#F08AA8] dark:hover:text-[#F08AA8]"
-            >
-              <span>Explorer toute la galerie</span>
-              <ArrowDownRight className="h-4 w-4" />
-            </button>
-          </div>
-
-          <div className="mt-7 grid grid-cols-1 gap-6 md:grid-cols-3">
-            {featuredProjects.slice(0, 3).map((project, idx) => {
-              const firstVisual = project.visuals[0];
-              return (
-                <motion.article
-                  key={project.id}
-                  role="button"
-                  tabIndex={0}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter' || e.key === ' ') {
-                      e.preventDefault();
-                      onSelectProject(project);
-                    }
-                  }}
-                  initial={reducedMotion ? false : { opacity: 0, y: 24 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.2 }}
-                  whileHover={
-                    reducedMotion
-                      ? undefined
-                      : { y: -8, rotate: idx === 1 ? 0.6 : -0.8, scale: 1.015 }
-                  }
-                  whileTap={reducedMotion ? undefined : { scale: 0.98 }}
-                  transition={{ type: 'spring', stiffness: 260, damping: 20, delay: idx * 0.08 }}
-                  onClick={() => onSelectProject(project)}
-                  data-cursor="Voir"
-                  className="glass-card group flex flex-col justify-between rounded-[24px] p-5 text-left cursor-pointer"
-                >
-                  <div>
-                    <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl bg-[#F5EBDD] dark:bg-[#211D1B]">
-                      {firstVisual ? (
-                        <>
-                          <img
-                            src={withBase(firstVisual.url)}
-                            alt={firstVisual.alt || project.title}
-                            referrerPolicy="no-referrer"
-                            loading="lazy"
-                            draggable={false}
-                            className="h-full w-full select-none object-cover transition-transform duration-500 group-hover:scale-108"
-                          />
-                          <button
-                            type="button"
-                            aria-label={`Voir les visuels de ${project.title} en grand`}
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              setHeroLightbox({
-                                assets: project.visuals,
-                                index: 0,
-                                title: project.title,
-                              });
-                            }}
-                            className="absolute top-2 right-2 z-10 inline-flex items-center gap-1 rounded-full border border-white/40 bg-[#252525]/65 px-2.5 py-1 text-[10px] font-semibold text-white shadow-sm transition-transform hover:scale-105 hover:bg-[#252525] cursor-pointer"
-                          >
-                            <Maximize2 className="h-3 w-3" />
-                            <span>Voir en grand</span>
-                          </button>
-                          <span
-                            aria-hidden="true"
-                            className="pointer-events-none absolute right-2 bottom-2 max-w-[92%] truncate rounded-full border border-white/25 bg-[#252525]/45 px-2.5 py-0.5 text-[10px] font-medium text-white/95 select-none"
-                          >
-                            © Cédrine Pigeon-Schneider · Création originale
-                          </span>
-                        </>
-                      ) : (
-                        <div className="flex h-full w-full flex-col justify-between bg-gradient-to-br from-[#FAF0CC] via-[#F5EBDD] to-[#E7A49B]/45 p-4 dark:from-[#3D3520] dark:via-[#2B2523] dark:to-[#442D2A]">
-                          <span className="font-hand text-lg text-[#252525]/70 dark:text-[#F5EBDD]/75">
-                            {project.category}
-                          </span>
-                          <p className="font-display text-base font-semibold text-[#252525] dark:text-[#F5EBDD]">
-                            {project.deliverables.join(' · ')}
-                          </p>
-                        </div>
-                      )}
-                    </div>
-
-                    <p className="mt-4 text-xs font-medium text-[#252525]/65 dark:text-[#F5EBDD]/65">
-                      {project.category} · {project.context}
-                    </p>
-                    <h3 className="font-display mt-1.5 text-lg font-bold text-[#252525] group-hover:text-[#C94F7C] transition-colors dark:text-[#F5EBDD] dark:group-hover:text-[#F08AA8]">
-                      {project.title}
-                    </h3>
-                    <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-[#252525]/80 dark:text-[#F5EBDD]/80">
-                      {project.idea}
-                    </p>
-                  </div>
-
-                  <div className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-[#252525] dark:text-[#F5EBDD]">
-                    <span>Lire l&rsquo;étude de cas</span>
-                    <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                  </div>
-                </motion.article>
-              );
-            })}
           </div>
         </ScrollReveal>
-      </div>
 
-      <ImageLightbox
-        assets={heroLightbox?.assets || []}
-        currentIndex={heroLightbox ? heroLightbox.index : null}
-        contextTitle={heroLightbox?.title}
-        onClose={() => setHeroLightbox(null)}
-        onChangeIndex={(nextIndex) =>
-          setHeroLightbox((prev) => (prev ? { ...prev, index: nextIndex } : null))
-        }
-      />
+      </div>
     </section>
   );
 }

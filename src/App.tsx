@@ -150,7 +150,7 @@ export default function App() {
     (sectionId: string, theme: SectionTheme) => {
       if (sectionId === 'recommendations') {
         setOpenRecommendationsSignal((n) => n + 1);
-      } else if (sectionId === 'contact-form') {
+      } else if (sectionId === 'contact-rdv') {
         setOpenContactFormSignal((n) => n + 1);
       }
 
@@ -178,10 +178,6 @@ export default function App() {
     },
     [reducedMotion]
   );
-
-  const featuredProjects = portfolio.projects.filter((p) => p.featured);
-  const previewProjects =
-    featuredProjects.length >= 2 ? featuredProjects : portfolio.projects.slice(0, 3);
 
   const currentBg = reducedMotion
     ? darkMode
@@ -217,23 +213,21 @@ export default function App() {
         <HeroSection
           portrait={portfolio.portrait}
           artisticPhoto={portfolio.artisticPhoto}
-          featuredProjects={previewProjects}
           hasBackendApi={hasBackendApi}
           reducedMotion={reducedMotion}
           darkMode={darkMode}
           onNavigate={handleNavigate}
-          onSelectProject={(project) => setSelectedProject(project)}
         />
 
         <KineticMarquee
           reverse
           items={[
-            'Stratégie marketing pure',
-            'Comprendre le produit ou le service',
-            'À qui vendre & comment',
-            'Ligne directrice visuels & vidéos publicitaires',
-            'Double culture juridique & marketing',
+            'Stratégie marketing',
+            'Conseil en neuromarketing',
+            'Master de droit & propriété intellectuelle',
+            'Management & suivi KPI',
             'Projet L’Épifemme · Innovations immersives',
+            'Autrice publiée · Amazon Kindle',
           ]}
           tilt={-1.1}
           accentColor={darkMode ? '#F08AA8' : '#C94F7C'}
@@ -250,12 +244,12 @@ export default function App() {
         <KineticMarquee
           reverse
           items={[
-            'Les mots',
-            'Les images',
-            'Les couleurs',
-            'Le message',
-            'L’expérience proposée',
-            'Figma · Canva · Milanote · KPI',
+            'Personas · SWOT · Porter · PESTEL',
+            'Nudges · Biais cognitifs · Effet de halo',
+            'ChatGPT · Claude · Google AI Studio',
+            'Orca (orchestration d’agents IA)',
+            'Figma · Canva · Milanote',
+            'GitHub · Netlify · React · Vite',
           ]}
           tilt={1}
           bgClass="bg-white/55 dark:bg-[#2A2523]/70"

@@ -1,7 +1,7 @@
 import { useRef } from 'react';
 import { Compass, ExternalLink, Layers, Scale } from 'lucide-react';
 import { motion, useScroll, useTransform } from 'motion/react';
-import { TIMELINE_ITEMS } from '../data/initialPortfolio';
+import { KICKOFF_VIDEO_URL, TIMELINE_ITEMS } from '../data/initialPortfolio';
 import { MediaAsset } from '../types/portfolio';
 import { EditorialImageSlot } from './EditorialImageSlot';
 import { CollapsibleSection } from './CollapsibleSection';
@@ -18,10 +18,10 @@ const RECRUITER_PILLARS = [
   {
     number: '01',
     icon: Scale,
-    badge: 'Transfert de compétences',
-    title: 'Double culture : juridique & marketing',
-    lead: 'Je ne repars pas de zéro : je transfère des réflexes solides.',
-    body: "Dans mon parcours juridique, j’ai développé de solides capacités d’analyse, de recherche documentaire et de rédaction exigeante. Aujourd’hui, je mets cette rigueur au service d’une nouvelle orientation professionnelle : structurer un argumentaire de marque, fiabiliser une veille et clarifier des messages complexes.",
+    badge: 'Pratique professionnelle',
+    title: 'Double culture : juridique & management',
+    lead: 'Des réflexes éprouvés en entreprise avant ma réorientation.',
+    body: "En tant que juriste (INPI, Covéa, Médiation de l’Eau) et manager (MMA), j’ai pratiqué la recherche documentaire, la rédaction exigeante, la négociation et le suivi d’indicateurs (KPI) auprès de 9 collaborateurs — autant d’atouts directement transférables au pilotage marketing.",
     tapeColor: '#E7A49B',
     surface: 'rgba(231, 164, 155, 0.24)',
     darkSurface: 'rgba(231, 164, 155, 0.14)',
@@ -32,10 +32,10 @@ const RECRUITER_PILLARS = [
   {
     number: '02',
     icon: Compass,
-    badge: 'Stratégie marketing pure',
-    title: 'Analyser l’offre, trouver la cible, définir comment vendre',
-    lead: 'Comprendre le produit ou service avant même de créer.',
-    body: "Ce que je vise, c’est la stratégie marketing pure : décrypter ce que l’on vend, chercher à qui le vendre, trouver comment convaincre et bâtir le plan d’action. Mes travaux sur les innovations immersives, mon projet scolaire L’Épifemme (exercice noté) et mes analyses marketing illustrent cette démarche complète.",
+    badge: 'Formation & projets',
+    title: 'Stratégie marketing & méthodes d’analyse',
+    lead: 'Comprendre les marchés pour définir un positionnement clair.',
+    body: "Dans mes travaux académiques et projets (L’Épifemme en exercice noté, innovations immersives), j’ai mobilisé la construction de personas, l’analyse SWOT, les cinq forces de Porter, PESTEL, les mappings de positionnement et l’analyse concurrentielle.",
     tapeColor: '#CDB8F0',
     surface: 'rgba(205, 184, 240, 0.28)',
     darkSurface: 'rgba(205, 184, 240, 0.14)',
@@ -46,10 +46,10 @@ const RECRUITER_PILLARS = [
   {
     number: '03',
     icon: Layers,
-    badge: 'Direction de campagne',
-    title: 'Créer la ligne directrice des visuels & vidéos publicitaires',
-    lead: 'Construire un univers cohérent de la stratégie jusqu’à l’écran.',
-    body: "C’est ce qui relie ma pensée stratégique à ma sensibilité créative : définir le cap éditorial et esthétique des campagnes pour que chaque mot, chaque visuel, chaque couleur, chaque vidéo publicitaire et chaque expérience client racontent la même histoire.",
+    badge: 'Orientation métier',
+    title: 'Conseil en neuromarketing & application',
+    lead: 'Passer de la psychologie du consommateur à l’action concrète.',
+    body: "Formée aux nudges, aux biais cognitifs, à l’effet de halo et aux mécanismes de perception et de décision, je souhaite identifier les leviers comportementaux pertinents et accompagner leur mise en œuvre dans des stratégies et supports cohérents.",
     tapeColor: '#F1D16F',
     surface: 'rgba(241, 209, 111, 0.28)',
     darkSurface: 'rgba(241, 209, 111, 0.14)',
@@ -111,25 +111,22 @@ export function AboutSection({
               Hello, it&rsquo;s me!
             </h2>
             <p className="mt-4 font-display text-xl font-semibold leading-snug text-[#252525] dark:text-[#F5EBDD]">
-              Mon objectif : faire de la stratégie marketing pure, de l&rsquo;analyse du produit ou
-              du service jusqu&rsquo;à la ligne directrice des campagnes visuelles et vidéo.
+              Un parcours construit sur le terrain, du juridique et du management jusqu&rsquo;au
+              conseil en stratégie marketing.
             </p>
 
             <div className="mt-6 space-y-4 text-base leading-relaxed text-[#252525]/85 dark:text-[#F5EBDD]/82">
               <p>
-                Passer du droit au marketing n&rsquo;est pas une rupture, c&rsquo;est un transfert
-                de compétences assumé. Mon parcours juridique m&rsquo;a appris à mener des
-                recherches poussées, à analyser des situations complexes et à rédiger avec rigueur.
-                Aujourd&rsquo;hui, je mets cette méthode au service de la stratégie marketing :
-                comprendre précisément le produit ou le service à vendre, identifier à qui le vendre
-                et construire la meilleure façon de le proposer.
+                De la faculté de droit de Bordeaux et Toulouse jusqu&rsquo;aux fonctions de juriste
+                à l&rsquo;INPI, chez Covéa ou à la Médiation de l&rsquo;Eau, puis de manager
+                d&rsquo;équipe chez MMA, j&rsquo;ai développé des réflexes précis : enquêter en
+                profondeur, structurer des dossiers exigeants, piloter des indicateurs et fédérer
+                un collectif.
               </p>
               <p>
-                Mes travaux sur les <strong>innovations immersives</strong>, mon projet scolaire{' '}
-                <strong>L&rsquo;Épifemme</strong> (exercice noté), mes analyses marketing et mes créations
-                visuelles traduisent cette vision : ne pas s&rsquo;arrêter au constat, mais tracer
-                la <strong>ligne directrice des visuels et des vidéos publicitaires</strong> pour
-                que mots, images, couleurs, message et expérience composent un univers irrésistible.
+                Aujourd&rsquo;hui en Mastère Stratégie Marketing à Ascencia Business School, je mets
+                cette rigueur de fond au service de la création de valeur : traduire un
+                positionnement en récits justes, cohérents et mémorables.
               </p>
             </div>
           </motion.div>
@@ -143,11 +140,13 @@ export function AboutSection({
               <EditorialImageSlot
                 asset={portrait}
                 fallbackTitle="Cédrine — Le fil rouge"
-                fallbackHint="Analyser, relier les personnes, donner du sens"
+                fallbackHint="Vidéo du KickOff 2026"
                 variant="portrait"
                 defaultRotate={-2.5}
                 tapeColor="#F1D16F"
                 aspectClass="aspect-[4/4.5]"
+                href={KICKOFF_VIDEO_URL}
+                linkLabel="Vidéo du KickOff"
               />
               <p className="font-hand mt-4 text-center text-xl text-[#252525]/80 dark:text-[#F5EBDD]/80">
                 « Ne jamais séparer le fond stratégique de la forme sensible. »

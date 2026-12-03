@@ -12,6 +12,7 @@ export const PROFILE_CARDS = [
       'Ligne directrice des visuels & vidéos publicitaires',
       'Création de supports : visuels, flyers, présentations',
       'Maîtrise d’outils : Figma, Canva, Milanote',
+      'IA générative & product building',
     ],
   },
   {
@@ -22,9 +23,9 @@ export const PROFILE_CARDS = [
     border: 'rgba(205, 184, 240, 0.78)',
     accent: '#6F4FA6',
     points: [
-      'Comprendre le produit ou service à vendre',
-      'Identifier à qui le vendre (cibles) & comment',
-      'Stratégie marketing, veille, benchmark & KPI',
+      'Double culture : Master de droit & stratégie marketing',
+      'Comprendre le produit ou service & cibler le marché',
+      'Neuromarketing, tendances marketing & veille KPI',
     ],
   },
   {
@@ -35,9 +36,9 @@ export const PROFILE_CARDS = [
     border: 'rgba(182, 198, 160, 0.8)',
     accent: '#4F6638',
     points: [
-      'Suivi d’activité de 9 collaborateurs et coordination',
+      'Ex-manager MMA : suivi KPI de 9 collaborateurs',
       'Organisation et animation de réunions',
-      'Rigueur et logistique événementielle',
+      'Rigueur juridique (CDI Covéa, Médiation, INPI)',
     ],
   },
   {
@@ -57,10 +58,87 @@ export const PROFILE_CARDS = [
 
 export const REPERES_ITEMS = [
   'Formation actuelle : Mastère Stratégie Marketing, Ascencia Business School',
-  'Parcours : droit et management',
-  'Outils : Figma, Canva, Milanote, Pack Office, CRM',
+  'Diplôme : Master Droit de la propriété intellectuelle & Droit des affaires',
+  'Orientations : Stratégie marketing & Conseil en neuromarketing',
+  'Outils : Figma, Canva, Milanote, ChatGPT, Claude, Google AI Studio, Orca',
   'Langue : anglais B1',
 ];
+
+export const DIGITAL_ENVIRONMENT = {
+  domains: [
+    {
+      domain: 'Intelligence artificielle',
+      tools: 'ChatGPT, Claude, Google AI Studio',
+      note: 'Modèles et assistants d’IA utilisés pour l’exploration, la synthèse et la conception (niveaux de maîtrise et usages en cours de documentation).',
+    },
+    {
+      domain: 'Orchestration d’agents IA & environnement de développement',
+      tools: 'Orca',
+      url: 'https://orca.dev/',
+      note: 'Environnement de développement permettant de travailler avec plusieurs agents de programmation IA (organisation, orchestration et suivi). Orca n’est pas un modèle d’IA et est distinct de ChatGPT, Claude et Google AI Studio.',
+    },
+    {
+      domain: 'Création graphique',
+      tools: 'Canva, Figma',
+    },
+    {
+      domain: 'Développement et publication web',
+      tools: 'GitHub, Netlify',
+    },
+    {
+      domain: 'Organisation et réflexion visuelle',
+      tools: 'Milanote',
+    },
+    {
+      domain: 'Bureautique et analyse',
+      tools: 'Excel, Word',
+    },
+  ],
+  webTechnologies: ['React', 'Vite', 'Tailwind CSS'],
+};
+
+export const MARKETING_METHODS = [
+  'Construction de personas',
+  'Analyse SWOT',
+  'Cinq forces de Porter',
+  'Analyse PESTEL',
+  'Mappings de positionnement',
+  'Analyse concurrentielle',
+];
+
+export const NEUROMARKETING_FOUNDATIONS = {
+  notions: [
+    'Nudges',
+    'Biais cognitifs',
+    'Effet de halo',
+    'Mécanismes de perception et de décision',
+  ],
+  experimentalDesign: {
+    toolsStudied: ['EEG (électroencéphalographie)', 'Eye-tracking (oculométrie)'],
+    clarification:
+      'Travaux de conception de protocoles expérimentaux menés dans un contexte pédagogique, et non expérience professionnelle attestée de manipulation de ces équipements.',
+  },
+  goal: 'Identifier les leviers comportementaux pertinents et accompagner leur mise en œuvre concrète dans des stratégies marketing.',
+};
+
+export const CAREER_ORIENTATIONS = {
+  tracks: [
+    {
+      id: 'strategie-marketing',
+      title: 'Stratégie marketing',
+      description:
+        'Participer à la réflexion stratégique globale, comprendre les marchés et les consommateurs, définir un positionnement et construire des actions marketing cohérentes.',
+    },
+    {
+      id: 'conseil-neuromarketing',
+      title: 'Conseil en neuromarketing',
+      description:
+        'Comprendre les mécanismes cognitifs et comportementaux, identifier les leviers pertinents et accompagner le passage de l’éclairage scientifique à l’application concrète en entreprise.',
+    },
+  ],
+  presentationPrinciple:
+    'Distinction systématique entre connaissances acquises en formation, expériences de conception pédagogique, outils mobilisés et compétences pratiquées en contexte professionnel.',
+};
 
 export const TIMELINE_ITEMS = [
   {
@@ -376,7 +454,7 @@ export const INITIAL_PROJECTS: ProjectItem[] = [
     ],
     accentColor: 'pink',
     featured: false,
-    externalUrl: 'https://l-pifemme.netlify.app',
+    externalUrl: 'https://l-epifemme.netlify.app',
     externalLabel: 'Visiter le site L’Épifemme',
     externalNote:
       'Exercice scolaire : les informations figurant sur ce site (produits, avis, coordonnées) sont entièrement fictives.',
@@ -553,13 +631,15 @@ export const INITIAL_MOODBOARD: MoodboardItem[] = [
   },
 ];
 
+export const KICKOFF_VIDEO_URL = 'https://youtu.be/kzial64Ccn4?si=o7DgtPLrjoN2oa1t';
+
 export const INITIAL_PORTFOLIO_DATA: PortfolioData = {
   portrait: {
-    id: 'cedrine-cv-portrait',
-    url: '/assets/extracted/cv_1.png',
-    alt: 'Portrait naturel de Cédrine Pigeon-Schneider',
-    caption: 'Cédrine Pigeon-Schneider',
-    updatedAt: '2026-11-16T00:00:00.000Z',
+    id: 'cedrine-kickoff-2026',
+    url: '/src/assets/images/kickoff_interview_hd_1796321331112.jpg',
+    alt: 'Cédrine Pigeon-Schneider interviewée lors du KickOff 2026 de son école',
+    caption: 'Vidéo du KickOff 2026',
+    updatedAt: '2026-12-03T18:10:00.000Z',
   },
   artisticPhoto: {
     id: 'cedrine-secondary-portrait',
@@ -584,12 +664,13 @@ export const APPRENTICESHIP_DETAILS = {
   mobility: "Chessy, Serris, Montévrain, Marne-la-Vallée, Meaux et tout l’axe RER A jusqu'à Paris",
   startDate: 'Immédiatement',
   missions: [
-    'Analyse du produit ou service à vendre et de sa valeur',
-    'Étude des publics cibles : à qui vendre et comment',
-    'Élaboration de la stratégie marketing et du positionnement',
-    'Création de la ligne directrice des visuels & vidéos publicitaires',
-    'Veille éditoriale, benchmark et suivi d’indicateurs (KPI)',
-    'Coordination de projets, contenus LinkedIn et événementiel',
+    'Stratégie marketing globale : positionnement, marchés & plans d’action',
+    'Études & cadres d’analyse : personas, SWOT, 5 forces de Porter, PESTEL, mappings',
+    'Conseil en neuromarketing : identification des leviers comportementaux (nudges, biais)',
+    'Analyse concurrentielle, veille sur les tendances marketing & suivi de KPI',
+    'Direction éditoriale et visuelle des supports & contenus LinkedIn',
+    'Usage d’outils d’IA (ChatGPT, Claude, Google AI Studio) & environnement Orca',
+    'Coordination de projets transverses et communication événementielle',
   ],
 };
 
