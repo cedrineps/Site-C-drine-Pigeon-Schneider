@@ -19,6 +19,7 @@ import {
 import { MediaAsset, SectionTheme } from '../types/portfolio';
 import { EditorialImageSlot } from './EditorialImageSlot';
 import { ScrollReveal } from './ScrollReveal';
+import { ParticleTextReveal } from './ui/particle-title';
 import { STATIC_CV_PDF_PATH, withBase } from '../utils/assetUrl';
 
 interface HeroSectionProps {
@@ -105,67 +106,79 @@ export function HeroSection({
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
           {/* Left Column: Typography & CTAs */}
           <div className="relative z-10 lg:col-span-6">
-            <motion.p
-              initial={reducedMotion ? false : { opacity: 0, y: 12, rotate: -6 }}
-              animate={{ opacity: 1, y: 0, rotate: -3 }}
-              transition={{ type: 'spring', stiffness: 220, damping: 18 }}
-              className="font-hand inline-block -rotate-3 text-2xl font-bold text-[#C94F7C] dark:text-[#F08AA8] sm:text-3xl"
+            <ParticleTextReveal
+              mode="sweep"
+              durationMs={1150}
+              delayMs={0}
+              reducedMotion={reducedMotion}
+              className="inline-block -rotate-3"
             >
-              Create. Think. Grow.
-            </motion.p>
+              <p className="font-hand text-2xl font-bold text-[#C94F7C] dark:text-[#F08AA8] sm:text-3xl">
+                Create. Think. Grow.
+              </p>
+            </ParticleTextReveal>
 
-            <motion.h1
-              initial={reducedMotion ? false : { opacity: 0, y: 24 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.75, delay: 0.05, ease: [0.16, 1, 0.3, 1] }}
-              className="font-display headline-balance mt-3 text-[2.65rem] leading-[1.05] font-bold tracking-tight text-[#252525] dark:text-[#F5EBDD] sm:text-[3.6rem] lg:text-[4.15rem]"
+            <ParticleTextReveal
+              mode="vortex"
+              durationMs={1550}
+              delayMs={80}
+              reducedMotion={reducedMotion}
+              className="mt-3"
             >
-              Bonjour, moi c&rsquo;est{' '}
-              <span className="relative inline-block">
-                <span className="text-cedrine-gradient italic">Cédrine</span>
-                {/* Hand-drawn animated brush underline */}
-                <svg
-                  aria-hidden="true"
-                  viewBox="0 0 220 18"
-                  fill="none"
-                  className="pointer-events-none absolute -bottom-2 left-0 w-full overflow-visible"
-                >
-                  <motion.path
-                    d="M4 12C54 4 148 3 216 11"
-                    stroke={darkMode ? '#F08AA8' : '#C94F7C'}
-                    strokeWidth="4.5"
-                    strokeLinecap="round"
-                    initial={reducedMotion ? { pathLength: 1 } : { pathLength: 0 }}
-                    animate={{ pathLength: 1 }}
-                    transition={{ duration: 0.9, delay: 0.45, ease: [0.22, 1, 0.36, 1] }}
-                  />
-                </svg>
-              </span>{' '}
-              !
-            </motion.h1>
+              <h1 className="font-display headline-balance text-[2.65rem] leading-[1.05] font-bold tracking-tight text-[#252525] dark:text-[#F5EBDD] sm:text-[3.6rem] lg:text-[4.15rem]">
+                Bonjour, moi c&rsquo;est{' '}
+                <span className="relative inline-block">
+                  <span className="text-cedrine-gradient italic">Cédrine</span>
+                  {/* Hand-drawn animated brush underline */}
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 220 18"
+                    fill="none"
+                    className="pointer-events-none absolute -bottom-2 left-0 w-full overflow-visible"
+                  >
+                    <motion.path
+                      d="M4 12C54 4 148 3 216 11"
+                      stroke={darkMode ? '#F08AA8' : '#C94F7C'}
+                      strokeWidth="4.5"
+                      strokeLinecap="round"
+                      initial={reducedMotion ? { pathLength: 1 } : { pathLength: 0 }}
+                      animate={{ pathLength: 1 }}
+                      transition={{ duration: 0.9, delay: 1.05, ease: [0.22, 1, 0.36, 1] }}
+                    />
+                  </svg>
+                </span>{' '}
+                !
+              </h1>
+            </ParticleTextReveal>
 
-            <motion.p
-              initial={reducedMotion ? false : { opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.14, ease: [0.16, 1, 0.3, 1] }}
-              className="mt-5 font-display text-xl font-semibold text-[#252525]/90 dark:text-[#F5EBDD]/90 sm:text-2xl"
+            <ParticleTextReveal
+              mode="smoke"
+              durationMs={1400}
+              delayMs={200}
+              reducedMotion={reducedMotion}
+              className="mt-5"
             >
-              Créative dans l&rsquo;âme, stratège dans la tête.
-            </motion.p>
+              <p className="font-display text-xl font-semibold text-[#252525]/90 dark:text-[#F5EBDD]/90 sm:text-2xl">
+                Créative dans l&rsquo;âme, stratège dans la tête.
+              </p>
+            </ParticleTextReveal>
 
-            <motion.p
-              initial={reducedMotion ? false : { opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-              className="mt-5 max-w-xl text-base leading-relaxed text-[#252525]/85 dark:text-[#F5EBDD]/82 sm:text-[17px]"
+            <ParticleTextReveal
+              mode="sand"
+              durationMs={1550}
+              delayMs={320}
+              reducedMotion={reducedMotion}
+              className="mt-5 max-w-xl"
             >
-              Titulaire d&rsquo;un <strong>Master en Droit de la propriété intellectuelle</strong>{' '}
-              et d&rsquo;un <strong>Mastère en Droit des affaires</strong>, avec plus de 5 ans
-              d&rsquo;expérience en entreprise et en management, je m&rsquo;oriente vers la{' '}
-              <strong>stratégie marketing</strong> et le <strong>conseil en neuromarketing</strong> :
-              comprendre les marchés et les leviers comportementaux pour bâtir des actions
-              cohérentes.
-            </motion.p>
+              <p className="text-base leading-relaxed text-[#252525]/85 dark:text-[#F5EBDD]/82 sm:text-[17px]">
+                Titulaire d&rsquo;un <strong>Master en Droit de la propriété intellectuelle</strong>{' '}
+                et d&rsquo;un <strong>Mastère en Droit des affaires</strong>, avec plus de 5 ans
+                d&rsquo;expérience en entreprise et en management, je m&rsquo;oriente vers la{' '}
+                <strong>stratégie marketing</strong> et le <strong>conseil en neuromarketing</strong> :
+                comprendre les marchés et les leviers comportementaux pour bâtir des actions
+                cohérentes.
+              </p>
+            </ParticleTextReveal>
 
             {/* Primary & Secondary Pill CTAs */}
             <motion.div

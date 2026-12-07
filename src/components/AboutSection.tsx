@@ -1,14 +1,21 @@
 import { useRef } from 'react';
 import { Compass, ExternalLink, Layers, Scale } from 'lucide-react';
 import { motion, useScroll, useTransform } from 'motion/react';
-import { KICKOFF_VIDEO_URL, TIMELINE_ITEMS } from '../data/initialPortfolio';
+import { TIMELINE_ITEMS } from '../data/initialPortfolio';
 import { MediaAsset } from '../types/portfolio';
 import { EditorialImageSlot } from './EditorialImageSlot';
 import { CollapsibleSection } from './CollapsibleSection';
 import { RecommendationsBlock } from './RecommendationsBlock';
 
+const ABOUT_PORTRAIT: MediaAsset = {
+  id: 'cedrine-about-portrait',
+  url: '/assets/aistudio/Capture_d_e_cran_2026-11-03_a__09.44.43_297b68ef.png',
+  alt: 'Portrait de Cédrine Pigeon-Schneider',
+  caption: 'Cédrine — Le fil rouge',
+  updatedAt: '2026-12-07T00:00:00.000Z',
+};
+
 interface AboutSectionProps {
-  portrait: MediaAsset | null;
   reducedMotion: boolean;
   darkMode?: boolean;
   openRecommendationsSignal?: number;
@@ -60,7 +67,6 @@ const RECRUITER_PILLARS = [
 ];
 
 export function AboutSection({
-  portrait,
   reducedMotion,
   darkMode = false,
   openRecommendationsSignal = 0,
@@ -138,15 +144,13 @@ export function AboutSection({
           >
             <div className="mx-auto max-w-[330px]">
               <EditorialImageSlot
-                asset={portrait}
+                asset={ABOUT_PORTRAIT}
                 fallbackTitle="Cédrine — Le fil rouge"
-                fallbackHint="Vidéo du KickOff 2026"
+                fallbackHint="Portrait"
                 variant="portrait"
                 defaultRotate={-2.5}
                 tapeColor="#F1D16F"
                 aspectClass="aspect-[4/4.5]"
-                href={KICKOFF_VIDEO_URL}
-                linkLabel="Vidéo du KickOff"
               />
               <p className="font-hand mt-4 text-center text-xl text-[#252525]/80 dark:text-[#F5EBDD]/80">
                 « Ne jamais séparer le fond stratégique de la forme sensible. »

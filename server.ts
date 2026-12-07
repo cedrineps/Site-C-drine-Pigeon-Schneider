@@ -185,7 +185,7 @@ function buildFallbackCvPdf(): Buffer {
 
     { text: 'COMPETENCES & OUTILS', size: 12, bold: true, gap: 16 },
     { text: 'Creation & Contenus : Figma, Canva, Milanote, formats LinkedIn (photos, carrousels, videos)', size: 10, gap: 14 },
-    { text: 'Strategie & Gestion : Veille editoriale, benchmark, suivi KPI, animation de reunions, CRM, Pack Office', size: 10, gap: 14 },
+    { text: 'Strategie & Gestion : IA et neuro marketing, veille editoriale, benchmark, suivi KPI, animation de reunions, CRM, Pack Office', size: 10, gap: 14 },
     { text: 'Langue & Interets : Anglais B1 | Ecriture (projet de publication) | Musique (classique, jazz, pop, rock)', size: 10, gap: 14 },
   ];
 

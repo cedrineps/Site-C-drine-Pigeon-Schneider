@@ -235,7 +235,6 @@ export default function App() {
         />
 
         <AboutSection
-          portrait={portfolio.portrait}
           reducedMotion={reducedMotion}
           darkMode={darkMode}
           openRecommendationsSignal={openRecommendationsSignal}
