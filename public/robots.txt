@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /api/
 
 Sitemap: https://cedrineps.github.io/Site-C-drine-Pigeon-Schneider/sitemap.xml

@@ -233,6 +233,58 @@ async function startServer() {
   // Serve uploaded files safely
   app.use('/uploads', express.static(UPLOADS_DIR, { maxAge: '7d' }));
 
+  const resolveRequestOrigin = (req: Request): string => {
+    if (process.env.APP_URL) return process.env.APP_URL.replace(/\/+$/, '');
+    const proto = (req.headers['x-forwarded-proto'] as string)?.split(',')[0]?.trim() || req.protocol || 'https';
+    const host = req.get('host');
+    return host ? `${proto}://${host}` : 'https://cedrineps.github.io/Site-C-drine-Pigeon-Schneider';
+  };
+
+  app.get('/robots.txt', (req, res) => {
+    const origin = resolveRequestOrigin(req);
+    res.type('text/plain; charset=utf-8');
+    res.send(`User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: ${origin}/sitemap.xml\n`);
+  });
+
+  app.get(['/sitemap.xml', '/sitemaps.xml'], (req, res) => {
+    const origin = resolveRequestOrigin(req);
+    res.setHeader('Content-Type', 'application/xml; charset=utf-8');
+    res.send(`<?xml version="1.0" encoding="UTF-8"?>
+<urlset
+  xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+  xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+>
+  <url>
+    <loc>${origin}/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>${origin}/assets/aistudio/Photo_de_CV_cda2f7ae.png</image:loc>
+      <image:title>Cédrine Pigeon-Schneider — Candidate en alternance Stratégie Marketing</image:title>
+      <image:caption>Portfolio de Cédrine Pigeon-Schneider, candidate en alternance Stratégie Marketing et Communication (2026–2028) près de Chessy (77)</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>${origin}/assets/aistudio/Capture_d_e_cran_2026-11-03_a__09.44.43_297b68ef.png</image:loc>
+      <image:title>Portrait de Cédrine Pigeon-Schneider</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>${origin}/assets/aistudio/CV_de_Ce_drine_PIGEON-SCHNEIDER_ac537d40.pdf</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>${origin}/assets/aistudio/Moodboard_-_copie_e766ab12.pdf</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+</urlset>
+`);
+  });
+
   // Public portfolio endpoint
   app.get('/api/portfolio', (_req, res) => {
     const store = loadStore();

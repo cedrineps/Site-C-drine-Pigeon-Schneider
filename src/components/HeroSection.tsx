@@ -107,9 +107,21 @@ export function HeroSection({
           {/* Left Column: Typography & CTAs */}
           <div className="relative z-10 lg:col-span-6">
             <ParticleTextReveal
+              mode="burst"
+              durationMs={1000}
+              delayMs={0}
+              reducedMotion={reducedMotion}
+              className="mb-2"
+            >
+              <h1 className="font-display text-sm font-semibold tracking-wide text-[#252525]/80 dark:text-[#F5EBDD]/80 sm:text-base">
+                Votre prochaine alternante marketing
+              </h1>
+            </ParticleTextReveal>
+
+            <ParticleTextReveal
               mode="sweep"
               durationMs={1150}
-              delayMs={0}
+              delayMs={60}
               reducedMotion={reducedMotion}
               className="inline-block -rotate-3"
             >
@@ -121,11 +133,11 @@ export function HeroSection({
             <ParticleTextReveal
               mode="vortex"
               durationMs={1550}
-              delayMs={80}
+              delayMs={120}
               reducedMotion={reducedMotion}
               className="mt-3"
             >
-              <h1 className="font-display headline-balance text-[2.65rem] leading-[1.05] font-bold tracking-tight text-[#252525] dark:text-[#F5EBDD] sm:text-[3.6rem] lg:text-[4.15rem]">
+              <p className="font-display headline-balance text-[2.65rem] leading-[1.05] font-bold tracking-tight text-[#252525] dark:text-[#F5EBDD] sm:text-[3.6rem] lg:text-[4.15rem]">
                 Bonjour, moi c&rsquo;est{' '}
                 <span className="relative inline-block">
                   <span className="text-cedrine-gradient italic">Cédrine</span>
@@ -148,7 +160,7 @@ export function HeroSection({
                   </svg>
                 </span>{' '}
                 !
-              </h1>
+              </p>
             </ParticleTextReveal>
 
             <ParticleTextReveal
