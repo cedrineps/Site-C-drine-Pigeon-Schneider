@@ -118,13 +118,6 @@
             "updatedAt": "2026-11-16T00:00:00.000Z"
           },
           {
-            "id": "vis-halloween-web",
-            "url": "/assets/extracted/mood_17.png",
-            "alt": "Maquettes de site web Halloween pour parc d’attractions enfant (Figma et Canva)",
-            "caption": "Site Halloween — Figma & Canva",
-            "updatedAt": "2026-11-16T00:00:00.000Z"
-          },
-          {
             "id": "vis-halloween-logo",
             "url": "/assets/extracted/mood_18.png",
             "alt": "Logo La vague enchantée",
@@ -238,9 +231,30 @@
         ],
         "accentColor": "pink",
         "featured": false,
-        "externalUrl": "https://l-pifemme.netlify.app",
+        "externalUrl": "https://l-epifemme.netlify.app/",
         "externalLabel": "Visiter le site L’Épifemme",
         "externalNote": "Exercice scolaire : les informations figurant sur ce site (produits, avis, coordonnées) sont entièrement fictives.",
+        "visuals": []
+      },
+      {
+        "id": "le-cabestan",
+        "title": "Projet Le Cabestan — Taverne des Caraïbes (prototype express)",
+        "category": "Créations visuelles",
+        "context": "Exercice réalisé le temps d’un cours (~3 heures), avec Orca et l’IA, sans retouche",
+        "role": "Direction artistique, structuration du concept et orchestration d’agents IA via Orca",
+        "challenge": "Concevoir et mettre en ligne un site web immersif pour un restaurant thématique (« taverne pirate et plage caribéenne ») en un temps très contraint : environ 3 heures, sur la durée d’un cours.",
+        "idea": "S’appuyer sur l’environnement d’orchestration d’agents IA Orca et sur des outils d’intelligence artificielle pour générer rapidement l’univers visuel, le ton et les pages du site. Le résultat présenté est brut, livré tel quel sans retouche ultérieure.",
+        "deliverables": [
+          "Site web déployé (Netlify)",
+          "Univers « Taverne des Caraïbes »",
+          "Workflow Orca + outils IA",
+          "Prototype brut sans retouche (~3h)"
+        ],
+        "accentColor": "sage",
+        "featured": false,
+        "externalUrl": "https://lecabestan.netlify.app/",
+        "externalLabel": "Visiter le site Le Cabestan",
+        "externalNote": "Exercice réalisé en ~3 heures (le temps du cours), avec l’aide d’Orca et de l’IA, publié sans retouche. Orca est un environnement d’orchestration d’agents IA (distinct d’un modèle d’IA).",
         "visuals": []
       },
       {
@@ -547,13 +561,6 @@
             "updatedAt": "2026-11-16T00:00:00.000Z"
           },
           {
-            "id": "vis-halloween-web",
-            "url": "/assets/extracted/mood_17.png",
-            "alt": "Maquettes de site web Halloween pour parc d’attractions enfant (Figma et Canva)",
-            "caption": "Site Halloween — Figma & Canva",
-            "updatedAt": "2026-11-16T00:00:00.000Z"
-          },
-          {
             "id": "vis-halloween-logo",
             "url": "/assets/extracted/mood_18.png",
             "alt": "Logo La vague enchantée",
@@ -667,9 +674,30 @@
         ],
         "accentColor": "pink",
         "featured": false,
-        "externalUrl": "https://l-pifemme.netlify.app",
+        "externalUrl": "https://l-epifemme.netlify.app/",
         "externalLabel": "Visiter le site L’Épifemme",
         "externalNote": "Exercice scolaire : les informations figurant sur ce site (produits, avis, coordonnées) sont entièrement fictives.",
+        "visuals": []
+      },
+      {
+        "id": "le-cabestan",
+        "title": "Projet Le Cabestan — Taverne des Caraïbes (prototype express)",
+        "category": "Créations visuelles",
+        "context": "Exercice réalisé le temps d’un cours (~3 heures), avec Orca et l’IA, sans retouche",
+        "role": "Direction artistique, structuration du concept et orchestration d’agents IA via Orca",
+        "challenge": "Concevoir et mettre en ligne un site web immersif pour un restaurant thématique (« taverne pirate et plage caribéenne ») en un temps très contraint : environ 3 heures, sur la durée d’un cours.",
+        "idea": "S’appuyer sur l’environnement d’orchestration d’agents IA Orca et sur des outils d’intelligence artificielle pour générer rapidement l’univers visuel, le ton et les pages du site. Le résultat présenté est brut, livré tel quel sans retouche ultérieure.",
+        "deliverables": [
+          "Site web déployé (Netlify)",
+          "Univers « Taverne des Caraïbes »",
+          "Workflow Orca + outils IA",
+          "Prototype brut sans retouche (~3h)"
+        ],
+        "accentColor": "sage",
+        "featured": false,
+        "externalUrl": "https://lecabestan.netlify.app/",
+        "externalLabel": "Visiter le site Le Cabestan",
+        "externalNote": "Exercice réalisé en ~3 heures (le temps du cours), avec l’aide d’Orca et de l’IA, publié sans retouche. Orca est un environnement d’orchestration d’agents IA (distinct d’un modèle d’IA).",
         "visuals": []
       },
       {
